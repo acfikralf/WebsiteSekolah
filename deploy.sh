@@ -166,6 +166,15 @@ else
   exit 1
 fi
 
+echo "== 2b. Direktori runtime Laravel =="
+# bootstrap/cache + storage/framework/* + storage/logs TIDAK ikut
+# ter-upload (di-exclude dari tarball CI) dan tidak dibuat otomatis
+# oleh composer install — padahal artisan butuh semuanya ada dan
+# writable (PackageManifest, session/cache/view, log). Tanpa ini
+# `artisan migrate` gagal: "bootstrap/cache directory must be
+# present and writable".
+mkdir -p bootstrap/cache storage/framework/cache storage/framework/sessions storage/framework/views storage/logs
+
 echo "== 3. Dependensi PHP =="
 # --no-scripts: package:discover butuh proc_open yang dimatikan server
 # (disable_functions). Hanya framework + tinker yang terinstal, jadi
