@@ -1,9 +1,11 @@
+import { Head } from '@inertiajs/react';
 import MainLayout from '@/Layouts/MainLayout';
 import { Tent } from '@phosphor-icons/react';
 
 export default function EkstrakurikulerIndex({ ekstrakurikulers = [] }) {
     return (
         <MainLayout>
+            <Head title="Ekstrakurikuler" />
             {/* ===== HERO — WARNA HIJAU CERAH ===== */}
             <section 
                 className="relative text-white overflow-hidden"

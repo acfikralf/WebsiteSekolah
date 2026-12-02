@@ -1,4 +1,4 @@
-import { Link } from '@inertiajs/react';
+import { Head, Link } from '@inertiajs/react';
 import MainLayout from '@/Layouts/MainLayout';
 import useReveal from '@/hooks/useReveal';
 import { CalendarDots, ArrowRight, Newspaper } from '@phosphor-icons/react';
@@ -8,6 +8,7 @@ export default function BeritaIndex({ beritas = [] }) {
 
     return (
         <MainLayout>
+            <Head title="Berita" />
             {/* ===== HERO — WARNA HIJAU CERAH ===== */}
             <section 
                 className="relative text-white overflow-hidden"

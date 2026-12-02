@@ -95,7 +95,7 @@ export default function AcceptInvitation({
 
     return (
         <>
-            <Head title="Aktivasi Akun - SMP Islam Watestanjung" />
+            <Head title="Aktivasi Akun" />
 
             {/* DARK MODE TOGGLE */}
             <button

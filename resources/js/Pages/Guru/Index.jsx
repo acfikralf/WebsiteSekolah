@@ -1,3 +1,4 @@
+import { Head } from '@inertiajs/react';
 import { useState } from 'react';
 import MainLayout from '@/Layouts/MainLayout';
 import useReveal from '@/hooks/useReveal';
@@ -7,6 +8,7 @@ export default function GuruIndex({ gurus = [] }) {
 
     return (
         <MainLayout>
+            <Head title="Guru" />
             {/* HERO - WARNA HIJAU CERAH */}
             <section 
                 className="relative text-white overflow-hidden"

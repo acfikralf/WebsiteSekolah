@@ -1,9 +1,11 @@
+import { Head } from '@inertiajs/react';
 import MainLayout from '@/Layouts/MainLayout';
 import { MapPin, Phone, Envelope, Headset } from '@phosphor-icons/react';
 
 export default function KontakIndex({ kontak = {} }) {
     return (
         <MainLayout>
+            <Head title="Kontak" />
             {/* ===== HERO — WARNA HIJAU CERAH ===== */}
             <section 
                 className="relative text-white overflow-hidden"

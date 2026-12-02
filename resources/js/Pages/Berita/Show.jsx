@@ -1,4 +1,4 @@
-import { Link } from '@inertiajs/react';
+import { Head, Link } from '@inertiajs/react';
 import MainLayout from '@/Layouts/MainLayout';
 import { CalendarDots, ArrowLeft, Tag, User, ArrowRight } from '@phosphor-icons/react';
 
@@ -12,6 +12,7 @@ export default function BeritaShow({ berita, beritaLainnya = [] }) {
 
     return (
         <MainLayout>
+            <Head title={berita.judul} />
             {/* Header / Hero */}
             <div className="bg-slate-900 text-white pt-12 pb-32 relative overflow-hidden">
                 {berita.gambar_url && (

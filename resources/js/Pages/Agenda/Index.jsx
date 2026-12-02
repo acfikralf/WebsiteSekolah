@@ -1,3 +1,4 @@
+import { Head } from '@inertiajs/react';
 import MainLayout from '@/Layouts/MainLayout';
 import { Calendar, Clock, MapPin, ListChecks } from '@phosphor-icons/react';
 
@@ -5,6 +6,7 @@ export default function AgendaIndex({ agendas = [] }) {
     console.log('Agendas:', agendas);
     return (
         <MainLayout>
+            <Head title="Agenda" />
             {/* ===== HERO — WARNA HIJAU CERAH ===== */}
             <section 
                 className="relative text-white overflow-hidden"

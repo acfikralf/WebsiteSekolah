@@ -1,3 +1,4 @@
+import { Head } from '@inertiajs/react';
 import MainLayout from '@/Layouts/MainLayout';
 import { ArrowRight, CheckCircle, Student, DownloadSimple, WhatsappLogo } from '@phosphor-icons/react';
 
@@ -9,6 +10,7 @@ export default function PpdbIndex() {
 
     return (
         <MainLayout>
+            <Head title="PPDB" />
             {/* ===== HERO — WARNA HIJAU CERAH ===== */}
             <section 
                 className="relative text-white overflow-hidden"

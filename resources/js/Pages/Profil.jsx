@@ -1,3 +1,4 @@
+import { Head } from '@inertiajs/react';
 import MainLayout from '@/Layouts/MainLayout';
 import {
     Eye,
@@ -61,6 +62,7 @@ export default function Profil({ profil = {} }) {
 
     return (
         <MainLayout>
+            <Head title="Profil" />
             {/* HERO - WARNA HIJAU LEBIH CERAH */}
             <section 
                 className="relative text-white overflow-hidden" 

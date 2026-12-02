@@ -85,7 +85,7 @@ export default function Login({ status, canResetPassword }) {
 
     return (
         <>
-            <Head title={showForgot ? 'Lupa Password - SMP Islam Watestanjung' : 'Login Admin - SMP Islam Watestanjung'} />
+            <Head title={showForgot ? 'Lupa Password' : 'Login Admin'} />
 
             {/* Dark mode toggle (floating) */}
             <button

@@ -1,3 +1,4 @@
+import { Head } from '@inertiajs/react';
 import MainLayout from '@/Layouts/MainLayout';
 import { Trophy, Medal, MusicNotes, SoccerBall } from '@phosphor-icons/react';
 
@@ -6,6 +7,7 @@ const iconMap = { Akademik: Medal, Seni: MusicNotes, Olahraga: SoccerBall, Keaga
 export default function PrestasiIndex({ prestasis = [] }) {
     return (
         <MainLayout>
+            <Head title="Prestasi" />
             {/* ===== HERO — WARNA HIJAU CERAH ===== */}
             <section 
                 className="relative text-white overflow-hidden"

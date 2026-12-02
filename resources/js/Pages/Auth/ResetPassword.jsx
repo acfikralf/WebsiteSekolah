@@ -105,7 +105,7 @@ export default function ResetPassword({ token, email, status }) {
 
     return (
         <>
-            <Head title="Buat Password Baru - SMP Islam Watestanjung" />
+            <Head title="Buat Password Baru" />
 
             {/* Dark mode toggle */}
             <button

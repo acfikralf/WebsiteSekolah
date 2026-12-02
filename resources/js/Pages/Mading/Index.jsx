@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useForm, usePage } from '@inertiajs/react';
+import { Head, useForm, usePage } from '@inertiajs/react';
 import MainLayout from '@/Layouts/MainLayout';
 import Modal from '@/Components/Modal';
 import { 
@@ -54,6 +54,7 @@ export default function MadingIndex({ madings = [] }) {
 
     return (
         <MainLayout>
+            <Head title="Galeri Murid" />
             {/* Notifikasi Toast */}
             {toast && (
                 <div className="fixed bottom-6 right-6 z-[100] flex items-center gap-3 px-5 py-4 bg-green-600 text-white rounded-xl shadow-2xl animate-slide-in-right">

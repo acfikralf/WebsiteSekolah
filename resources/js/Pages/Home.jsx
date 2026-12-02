@@ -16,7 +16,7 @@ import Mading from '@/Components/Home/Mading';
 export default function Home({kepalaSekolah, profil, madings, prestasis}) {
     return (
         <MainLayout>
-            <Head title="Home" />
+            <Head title="Beranda" />
             <Hero />
             <Stats />
             <Sambutan kepalaSekolah={kepalaSekolah} />
