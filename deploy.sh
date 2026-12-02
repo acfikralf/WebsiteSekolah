@@ -12,7 +12,10 @@
 # ---------------------------------------------------------------------
 # MODE PENGIRIMAN KODE (DEPLOY_MODE, default: rsync)
 # ---------------------------------------------------------------------
-#   rsync (DIREKOMENDASIKAN — dan saat ini WAJIB):
+#   rsync (DIREKOMENDASIKAN — dan saat ini WAJIB; nama mode tetap
+#     "rsync" walau sinkronisasi staging -> APP_DIR di server memakai
+#     tar (bukan rsync), karena rsync tidak terpasang di server ini
+#     — dicek 3 Des 2026):
 #     Kode SUDAH di-upload ke ~/deploy-staging oleh CI (workflow
 #     deploy.yml) atau skrip upload manual (upload.sh), dari working
 #     copy lokal yang SUDAH berisi perbaikan #1 (tutup registrasi +
@@ -36,8 +39,13 @@
 # ---------------------------------------------------------------------
 # PRASYARAT SERVER
 #   PHP 8.4 (ea-php84), composer di ~/bin/composer, mysqldump,
-#   rsync, curl. TIDAK ada Node di server — aset Vite di-build di
+#   curl. TIDAK ada Node di server — aset Vite di-build di
 #   CI/lokal lalu di-upload ke public/build (lihat deploy.yml).
+#   rsync TIDAK ada di server ini (dicek 3 Des 2026) — sinkronisasi
+#   staging -> APP_DIR memakai tar (tanpa --delete). File yang
+#   dihapus di upstream tidak ikut terhapus di APP_DIR; bila perlu
+#   bersih total, hapus APP_DIR manual (kecuali .env + storage)
+#   lalu deploy ulang.
 #   File .env produksi SUDAH terisi di APP_DIR (lihat
 #   .env.production.example). APP_KEY harus sudah di-generate.
 #
@@ -75,10 +83,6 @@ for tool in "$PHP_BIN" "$COMPOSER_BIN" mysqldump curl; do
     exit 1
   fi
 done
-if [ "$DEPLOY_MODE" = "rsync" ] && ! command -v rsync >/dev/null 2>&1; then
-  echo "ERROR: rsync tidak ditemukan di server (dibutuhkan mode rsync)." >&2
-  exit 1
-fi
 if [ "$DEPLOY_MODE" = "git" ] && ! command -v git >/dev/null 2>&1; then
   echo "ERROR: git tidak ditemukan di server (dibutuhkan mode git)." >&2
   exit 1
@@ -139,26 +143,23 @@ elif [ "$DEPLOY_MODE" = "rsync" ]; then
     echo "Upload dulu via CI (deploy.yml) atau upload.sh, lalu jalankan deploy lagi." >&2
     exit 1
   fi
-  # --delete hanya untuk kode; .env, storage (upload + media seed yang
-  # sudah ada di server), public/build (di-upload terpisah via scp),
-  # public/storage (symlink) dan cache hasil build TIDAK disentuh.
-  rsync -a --delete \
-    --exclude=.env \
-    --exclude=.git/ \
-    --exclude=.github/ \
-    --exclude=node_modules/ \
-    --exclude=vendor/ \
-    --exclude=storage/ \
-    --exclude=public/build/ \
-    --exclude=public/storage \
-    --exclude=bootstrap/cache/ \
-    "$STAGING_DIR/" "$APP_DIR/"
+  # Sinkronisasi staging -> APP_DIR dengan tar (rsync tidak ada di
+  # server ini — dicek 3 Des 2026).
+  # Dikecualikan: storage/ (dipertahankan di server; media seed
+  # ditangani terpisah di bawah), public/build/ (di-upload via scp
+  # sebelum deploy.sh jalan), bootstrap/cache/ (dibangun ulang).
+  # .env tidak ada di staging; .env APP_DIR dipertahankan.
+  # Catatan: tanpa --delete — file yang dihapus di upstream TIDAK
+  # ikut terhapus di APP_DIR. First deploy tidak berpengaruh
+  # (APP_DIR kosong). Bila suatu saat perlu bersih total, hapus
+  # APP_DIR manual kecuali .env + storage, lalu deploy ulang.
+  (cd "$STAGING_DIR" && tar --exclude=./storage --exclude=./public/build --exclude=./bootstrap/cache -cf - .) | (cd "$APP_DIR" && tar -xf -)
   # Media seed (storage/app/public) ikut dari staging TANPA --delete:
   # file seed yang belum ada ditambahkan, upload pengguna di server
   # tidak pernah dihapus.
   if [ -d "$STAGING_DIR/storage/app/public" ]; then
     mkdir -p "$APP_DIR/storage/app/public"
-    rsync -a "$STAGING_DIR/storage/app/public/" "$APP_DIR/storage/app/public/"
+    (cd "$STAGING_DIR/storage/app/public" && tar -cf - .) | (cd "$APP_DIR/storage/app/public" && tar -xf -)
   fi
 else
   echo "ERROR: DEPLOY_MODE tidak dikenal: $DEPLOY_MODE (pilihan: rsync | git)." >&2

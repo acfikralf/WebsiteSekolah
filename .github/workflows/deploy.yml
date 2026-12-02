@@ -1,12 +1,12 @@
 # CI/CD WebsiteSekolah (Laravel 12) -> Rumahweb shared hosting.
 #
 # Alur: push ke branch production (atau jalankan manual) -> build aset Vite di runner
-# (Node TIDAK ada di server) -> upload kode ke ~/deploy-staging via rsync
-# -> upload public/build hasil build via scp (SEBELUM deploy.sh, karena
-# smoke test internal deploy.sh butuh manifest.json) -> jalankan deploy.sh
-# di server via SSH (backup DB, sync staging, composer install, migrasi,
-# symlink, cache, smoke test) -> perbaiki izin + prune aset basi
-# -> smoke test eksternal.
+# (Node TIDAK ada di server) -> upload kode ke ~/deploy-staging via tar + scp
+# (rsync TIDAK ada di server — dicek 3 Des 2026) -> upload public/build
+# hasil build via scp (SEBELUM deploy.sh, karena smoke test internal
+# deploy.sh butuh manifest.json) -> jalankan deploy.sh di server via SSH
+# (backup DB, sync staging, composer install, migrasi, symlink, cache,
+# smoke test) -> perbaiki izin + prune aset basi -> smoke test eksternal.
 #
 # !!! PERINGATAN — workflow ini HANYA jalan dari branch production repo
 # UPSTREAM acfikralf/WebsiteSekolah. Main upstream tetap kode asli owner
@@ -29,8 +29,9 @@
 #     tapi .env HARUS sudah dibuat manual dulu (lihat .env.production.example
 #     + checklist-server.md langkah 4). Tanpa .env, deploy.sh gagal dengan
 #     pesan jelas — buat .env lalu jalankan workflow lagi (Actions -> Run workflow).
-#   - Deploy key TIDAK dibutuhkan untuk mode rsync (kode di-upload, bukan
-#     di-pull). Mode git di deploy.sh baru butuh clone bila suatu saat dipakai.
+#   - Deploy key tetap dipakai untuk upload via SSH/scp, tapi kode
+#     tidak di-pull dari git di server. Mode git di deploy.sh baru
+#     butuh clone bila suatu saat dipakai.
 name: Deploy WebsiteSekolah to Rumahweb (production)
 
 on:
@@ -73,21 +74,22 @@ jobs:
       # ke server. storage/app/public IKUT (media seed) — deploy.sh
       # menyinkronkannya tanpa --delete supaya upload pengguna di server
       # tidak pernah terhapus.
-      - name: Upload code to staging (rsync)
+      # rsync TIDAK ada di server Watestanjung (dicek 3 Des 2026), jadi
+      # upload memakai tar + scp: staging dibuat bersih tiap upload
+      # (rm -rf + extract) sehingga isinya selalu cermin repo.
+      - name: Upload code to staging (tar + scp)
         run: |
-          rsync -az --delete \
-            -e "ssh -i ~/.ssh/deploy_key -p ${{ secrets.SSH_PORT }} -o StrictHostKeyChecking=yes" \
-            --exclude=.git/ \
-            --exclude=.github/ \
-            --exclude=node_modules/ \
-            --exclude=vendor/ \
-            --exclude=.env \
-            --exclude=public/build/ \
-            --exclude=public/storage \
-            --exclude=bootstrap/cache/ \
-            --exclude=storage/framework/ \
-            --exclude=storage/logs/ \
-            ./ "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:deploy-staging/"
+          tar --exclude=./.git --exclude=./.github --exclude=./node_modules \
+            --exclude=./vendor --exclude=./.env --exclude=./public/build \
+            --exclude=./public/storage --exclude=./bootstrap/cache \
+            --exclude=./storage/framework --exclude=./storage/logs \
+            -czf /tmp/watestanjung-code.tar.gz .
+          scp -i ~/.ssh/deploy_key -P "${{ secrets.SSH_PORT }}" \
+            /tmp/watestanjung-code.tar.gz \
+            "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:~/deploy-staging.tar.gz"
+          ssh -i ~/.ssh/deploy_key -p "${{ secrets.SSH_PORT }}" \
+            "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}" \
+            "rm -rf ~/deploy-staging && mkdir -p ~/deploy-staging && tar -xzf ~/deploy-staging.tar.gz -C ~/deploy-staging && rm -f ~/deploy-staging.tar.gz"
 
       # Buat direktori target dulu (first-run: ~/website-sekolah belum ada
       # sebelum deploy.sh jalan). Tanpa ini, scp -r ke public/ yang belum
