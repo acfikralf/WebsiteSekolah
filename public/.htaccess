@@ -4,6 +4,12 @@
     Header always set X-Content-Type-Options "nosniff"
     Header always set Referrer-Policy "strict-origin-when-cross-origin"
     Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
+
+    # Sitemap dan robots.txt tidak tampil di hasil pencarian
+    # (Google tetap membaca sitemap untuk menemukan URL)
+    <FilesMatch "(sitemap\.xml|robots\.txt)$">
+        Header always set X-Robots-Tag "noindex"
+    </FilesMatch>
 </IfModule>
 
 <IfModule mod_rewrite.c>
