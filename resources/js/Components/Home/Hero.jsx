@@ -70,7 +70,7 @@ export default function Hero() {
                             <ArrowRight size={18} className="ml-2" />
                         </a>
                         <a
-                            href="#ppdb"
+                            href="/ppdb"
                             className="inline-flex items-center justify-center px-6 py-3.5 sm:py-3 bg-white/10 hover:bg-white/20 border border-white/20 text-white text-sm sm:text-base font-semibold sm:font-medium rounded-xl backdrop-blur-sm transition-all active:scale-95 sm:hover:-translate-y-0.5"
                         >
                             Informasi PPDB
