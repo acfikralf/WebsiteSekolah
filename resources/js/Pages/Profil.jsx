@@ -1,5 +1,5 @@
-import { Head } from '@inertiajs/react';
-import MainLayout from '@/Layouts/MainLayout';
+import { Head } from "@inertiajs/react";
+import MainLayout from "@/Layouts/MainLayout";
 import {
     Eye,
     Target,
@@ -13,12 +13,12 @@ import {
     UserCircle,
     Flag,
     Rocket,
-} from '@phosphor-icons/react';
+} from "@phosphor-icons/react";
 
 export default function Profil({ profil = {} }) {
     // Memproses daftar Misi dan Tujuan
     const parseList = (value) => {
-        return (value || '')
+        return (value || "")
             .split(/\r?\n/)
             .map((item) => item.trim())
             .filter(Boolean);
@@ -26,16 +26,16 @@ export default function Profil({ profil = {} }) {
 
     // Memproses Timeline dan Program
     const parseItems = (value) => {
-        return (value || '')
+        return (value || "")
             .split(/\r?\n/)
             .map((line) => line.trim())
             .filter(Boolean)
             .map((line) => {
-                const [nama, ...desc] = line.split('|');
+                const [nama, ...desc] = line.split("|");
 
                 return {
-                    nama: nama?.trim() || '',
-                    deskripsi: desc.join('|').trim(),
+                    nama: nama?.trim() || "",
+                    deskripsi: desc.join("|").trim(),
                 };
             })
             .filter((item) => item.nama || item.deskripsi);
@@ -52,21 +52,24 @@ export default function Profil({ profil = {} }) {
         : null;
 
     const dataSekolah = [
-        { icon: IdentificationCard, label: 'NPSN', value: profil.npsn },
-        { icon: StudentIcon, label: 'Status', value: profil.status },
-        { icon: Calendar, label: 'Tahun Berdiri', value: profil.tahun_berdiri },
-        { icon: MapPin, label: 'Alamat', value: profil.alamat },
-        { icon: Phone, label: 'Telepon / WA', value: profil.telepon },
-        { icon: Envelope, label: 'Email', value: profil.email },
+        { icon: IdentificationCard, label: "NPSN", value: profil.npsn },
+        { icon: StudentIcon, label: "Status", value: profil.status },
+        { icon: Calendar, label: "Tahun Berdiri", value: profil.tahun_berdiri },
+        { icon: MapPin, label: "Alamat", value: profil.alamat },
+        { icon: Phone, label: "Telepon / WA", value: profil.telepon },
+        { icon: Envelope, label: "Email", value: profil.email },
     ].filter((item) => item.value);
 
     return (
         <MainLayout>
             <Head title="Profil" />
             {/* HERO - WARNA HIJAU LEBIH CERAH */}
-            <section 
-                className="relative text-white overflow-hidden" 
-                style={{ background: 'linear-gradient(to bottom right, #059669, #047857)' }}
+            <section
+                className="relative text-white overflow-hidden"
+                style={{
+                    background:
+                        "linear-gradient(to bottom right, #059669, #047857)",
+                }}
             >
                 <div className="absolute -top-20 -right-20 w-72 h-72 border-[30px] border-white/10 rounded-full"></div>
                 <div className="absolute -bottom-20 -left-20 w-72 h-72 border-[30px] border-white/10 rounded-full"></div>
@@ -91,7 +94,6 @@ export default function Profil({ profil = {} }) {
 
             {/* BODY */}
             <div className="bg-slate-50 dark:bg-slate-950">
-
                 {/* SEJARAH */}
                 {profil.sejarah && (
                     <section className="py-16 md:py-20">
@@ -113,7 +115,6 @@ export default function Profil({ profil = {} }) {
                 {profil.sambutan && (
                     <section className="py-12 sm:py-16 md:py-20 bg-white dark:bg-slate-900 islamic-pattern">
                         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                            
                             {/* ====== TAMPILAN DESKTOP (SAMA SEPERTI BERANDA) ====== */}
                             <div className="hidden md:grid grid-cols-2 gap-12 items-center">
                                 {/* Kiri: Foto */}
@@ -122,12 +123,18 @@ export default function Profil({ profil = {} }) {
                                     {kepalaFotoUrl ? (
                                         <img
                                             src={kepalaFotoUrl}
-                                            alt={profil.kepala_nama || 'Kepala Sekolah'}
+                                            alt={
+                                                profil.kepala_nama ||
+                                                "Kepala Sekolah"
+                                            }
                                             className="relative w-[75%] rounded-3xl shadow-xl object-cover aspect-[3/4]"
                                         />
                                     ) : (
                                         <div className="relative w-[75%] aspect-[3/4] bg-slate-200 dark:bg-slate-800 rounded-3xl flex items-center justify-center text-slate-400">
-                                            <UserCircle className="w-24 h-24" weight="thin" />
+                                            <UserCircle
+                                                className="w-24 h-24"
+                                                weight="thin"
+                                            />
                                         </div>
                                     )}
                                 </div>
@@ -181,12 +188,18 @@ export default function Profil({ profil = {} }) {
                                         {kepalaFotoUrl ? (
                                             <img
                                                 src={kepalaFotoUrl}
-                                                alt={profil.kepala_nama || 'Kepala Sekolah'}
+                                                alt={
+                                                    profil.kepala_nama ||
+                                                    "Kepala Sekolah"
+                                                }
                                                 className="relative w-full rounded-xl shadow-lg object-cover aspect-[3/4]"
                                             />
                                         ) : (
                                             <div className="relative w-full aspect-[3/4] bg-slate-200 dark:bg-slate-800 rounded-xl flex items-center justify-center text-slate-400">
-                                                <UserCircle className="w-16 h-16" weight="thin" />
+                                                <UserCircle
+                                                    className="w-16 h-16"
+                                                    weight="thin"
+                                                />
                                             </div>
                                         )}
                                     </div>
@@ -207,7 +220,6 @@ export default function Profil({ profil = {} }) {
                                     </p>
                                 </div>
                             </div>
-
                         </div>
                     </section>
                 )}
@@ -226,7 +238,10 @@ export default function Profil({ profil = {} }) {
 
                             <div className="relative border-l-4 border-primary-200 dark:border-slate-700 ml-4 md:ml-0 md:pl-0">
                                 {timelineList.map((item, idx) => (
-                                    <div key={idx} className="mb-8 last:mb-0 ml-8 relative">
+                                    <div
+                                        key={idx}
+                                        className="mb-8 last:mb-0 ml-8 relative"
+                                    >
                                         <span className="absolute -left-12 top-1 w-8 h-8 bg-primary-100 dark:bg-slate-800 border-4 border-white dark:border-slate-900 rounded-full flex items-center justify-center">
                                             <span className="w-2 h-2 bg-primary-600 dark:bg-accent-400 rounded-full"></span>
                                         </span>
@@ -263,11 +278,13 @@ export default function Profil({ profil = {} }) {
                         </div>
 
                         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6 items-stretch">
-
                             {/* VISI */}
                             <div className="h-full bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800">
                                 <div className="flex items-center gap-3 mb-4">
-                                    <Eye size={26} className="text-primary-600 dark:text-accent-400 shrink-0" />
+                                    <Eye
+                                        size={26}
+                                        className="text-primary-600 dark:text-accent-400 shrink-0"
+                                    />
 
                                     <h3 className="text-lg sm:text-xl font-display font-semibold text-slate-900 dark:text-white">
                                         Visi
@@ -275,14 +292,17 @@ export default function Profil({ profil = {} }) {
                                 </div>
 
                                 <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
-                                    {profil.visi || 'Belum ada data visi.'}
+                                    {profil.visi || "Belum ada data visi."}
                                 </p>
                             </div>
 
                             {/* MISI */}
                             <div className="h-full bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800">
                                 <div className="flex items-center gap-3 mb-4">
-                                    <Target size={26} className="text-primary-600 dark:text-accent-400 shrink-0" />
+                                    <Target
+                                        size={26}
+                                        className="text-primary-600 dark:text-accent-400 shrink-0"
+                                    />
 
                                     <h3 className="text-lg sm:text-xl font-display font-semibold text-slate-900 dark:text-white">
                                         Misi
@@ -291,8 +311,14 @@ export default function Profil({ profil = {} }) {
 
                                 <ul className="space-y-3 text-slate-700 dark:text-slate-300">
                                     {misiList.map((misi, idx) => (
-                                        <li key={idx} className="flex items-start gap-2.5">
-                                            <CheckCircle size={17} className="mt-1 text-primary-500 shrink-0" />
+                                        <li
+                                            key={idx}
+                                            className="flex items-start gap-2.5"
+                                        >
+                                            <CheckCircle
+                                                size={17}
+                                                className="mt-1 text-primary-500 shrink-0"
+                                            />
 
                                             <span className="text-sm leading-relaxed min-w-0 break-words">
                                                 {misi}
@@ -311,7 +337,10 @@ export default function Profil({ profil = {} }) {
                             {/* TUJUAN */}
                             <div className="h-full bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800">
                                 <div className="flex items-center gap-3 mb-4">
-                                    <Flag size={26} className="text-primary-600 dark:text-accent-400 shrink-0" />
+                                    <Flag
+                                        size={26}
+                                        className="text-primary-600 dark:text-accent-400 shrink-0"
+                                    />
 
                                     <h3 className="text-lg sm:text-xl font-display font-semibold text-slate-900 dark:text-white">
                                         Tujuan
@@ -320,8 +349,14 @@ export default function Profil({ profil = {} }) {
 
                                 <ul className="space-y-3 text-slate-700 dark:text-slate-300">
                                     {tujuanList.map((tujuan, idx) => (
-                                        <li key={idx} className="flex items-start gap-2.5">
-                                            <CheckCircle size={17} className="mt-1 text-primary-500 shrink-0" />
+                                        <li
+                                            key={idx}
+                                            className="flex items-start gap-2.5"
+                                        >
+                                            <CheckCircle
+                                                size={17}
+                                                className="mt-1 text-primary-500 shrink-0"
+                                            />
 
                                             <span className="text-sm leading-relaxed min-w-0 break-words">
                                                 {tujuan}
@@ -342,33 +377,48 @@ export default function Profil({ profil = {} }) {
 
                 {/* PROGRAM UNGGULAN */}
                 {programList.length > 0 && (
-                    <section className="py-12 sm:py-16 md:py-20">
-                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                            <div className="text-center mb-8 sm:mb-12">
+                    <section className="py-16 md:py-24 bg-white dark:bg-slate-900 overflow-hidden relative">
+                        {/* Ornamen Background Halus */}
+                        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-64 bg-primary-50 dark:bg-primary-900/10 blur-3xl rounded-full pointer-events-none opacity-50"></div>
+
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                            {/* Header Section */}
+                            <div className="text-center mb-12 md:mb-16">
                                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-slate-900 dark:text-white">
                                     Program Unggulan
                                 </h2>
-
-                                <div className="w-12 sm:w-24 h-1 bg-accent-500 mx-auto mt-3 sm:mt-4 rounded-full"></div>
+                                <div className="w-16 sm:w-24 h-1.5 bg-accent-500 mx-auto mt-4 rounded-full"></div>
+                                <p className="mt-4 text-sm sm:text-base text-slate-500 dark:text-slate-400 max-w-2xl mx-auto">
+                                    Berbagai program dirancang untuk
+                                    mengembangkan potensi akademik dan karakter
+                                    siswa.
+                                </p>
                             </div>
 
-                            <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 items-stretch">
+                            {/* Grid Cards */}
+                            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8 items-stretch">
                                 {programList.map((prog, idx) => (
                                     <div
                                         key={idx}
-                                        className="h-full min-w-0 bg-white dark:bg-slate-900 p-3 sm:p-6 rounded-xl sm:rounded-2xl border border-slate-200 dark:border-slate-700 hover:shadow-lg transition-shadow"
+                                        className="group relative h-full min-w-0 bg-white dark:bg-slate-800/50 p-5 sm:p-7 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-primary-300 dark:hover:border-primary-600 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col overflow-hidden"
                                     >
-                                        {prog.nama && (
-                                            <h3 className="font-display font-semibold text-xs sm:text-lg text-slate-900 dark:text-white mb-2 leading-snug break-words">
-                                                {prog.nama}
-                                            </h3>
-                                        )}
+                                        {/* Aksen Garis Atas (Hover) */}
+                                        <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary-500 to-accent-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
 
-                                        {prog.deskripsi && (
-                                            <p className="text-[11px] sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed break-words">
-                                                {prog.deskripsi}
-                                            </p>
-                                        )}
+                                        {/* Text Content */}
+                                        <div className="flex flex-col flex-grow">
+                                            {prog.nama && (
+                                                <h3 className="font-display font-bold text-sm sm:text-lg text-slate-900 dark:text-white mb-2 leading-snug break-words group-hover:text-primary-600 dark:group-hover:text-accent-400 transition-colors">
+                                                    {prog.nama}
+                                                </h3>
+                                            )}
+
+                                            {prog.deskripsi && (
+                                                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed break-words mt-auto">
+                                                    {prog.deskripsi}
+                                                </p>
+                                            )}
+                                        </div>
                                     </div>
                                 ))}
                             </div>
@@ -408,13 +458,14 @@ export default function Profil({ profil = {} }) {
                                                 </p>
 
                                                 {/* Inline style memastikan teks panjang turun baris */}
-                                                <p 
+                                                <p
                                                     className="text-[11px] sm:text-sm text-slate-900 dark:text-white font-medium"
-                                                    style={{ 
-                                                        wordBreak: 'break-word', 
-                                                        overflowWrap: 'anywhere',
-                                                        whiteSpace: 'normal',
-                                                        lineHeight: '1.4'
+                                                    style={{
+                                                        wordBreak: "break-word",
+                                                        overflowWrap:
+                                                            "anywhere",
+                                                        whiteSpace: "normal",
+                                                        lineHeight: "1.4",
                                                     }}
                                                 >
                                                     {item.value}
