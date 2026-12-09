@@ -19,6 +19,7 @@ use App\Http\Controllers\Admin\GuruController;
 use App\Http\Controllers\Admin\PrestasiController;
 use App\Http\Controllers\Admin\PollingController;
 use App\Http\Controllers\Admin\InvitationController;
+use App\Http\Controllers\Admin\FasilitasController as AdminFasilitasController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\MadingController as AdminMadingController;
 
@@ -195,4 +196,12 @@ Route::middleware('auth')->group(function () {
         Route::post('/admin/mading/{mading}/approve', [AdminMadingController::class, 'approve'])->name('admin.mading.approve');
         Route::delete('/admin/mading/{mading}', [AdminMadingController::class, 'destroy'])->name('admin.mading.destroy');
     });
+});
+
+Route::middleware('auth')->group(function () {
+    Route::get('/admin/fasilitas', [AdminFasilitasController::class, 'index'])->name('admin.fasilitas.index');
+    Route::post('/admin/fasilitas', [AdminFasilitasController::class, 'store'])->name('admin.fasilitas.store');
+    Route::post('/admin/fasilitas/{fasilitas}', [AdminFasilitasController::class, 'update'])->name('admin.fasilitas.update');
+    Route::delete('/admin/fasilitas/{fasilitas}', [AdminFasilitasController::class, 'destroy'])->name('admin.fasilitas.destroy');
+    Route::delete('/admin/fasilitas/gambar/{gambar}', [AdminFasilitasController::class, 'destroyGambar'])->name('admin.fasilitas.gambar.destroy');
 });

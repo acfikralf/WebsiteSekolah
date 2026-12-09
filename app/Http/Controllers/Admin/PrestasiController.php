@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Models\Prestasi;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
-use Inertia\Inertia;
 
 class PrestasiController extends Controller
 {
@@ -19,14 +18,25 @@ class PrestasiController extends Controller
             'tingkat'   => 'nullable|string|max:100',
             'tanggal'   => 'nullable|date',
             'deskripsi' => 'nullable|string',
-            'foto'      => 'nullable|image|max:2048', // max 2MB
+            'foto'      => 'nullable|image|max:2048',
         ]);
 
         if ($request->hasFile('foto')) {
-            $data['foto'] = $request->file('foto')->store('prestasi', 'public');
+            $fotoBaru = $request->file('foto')->store('prestasi', 'public');
+
+            if (!$fotoBaru) {
+                return back()->withErrors([
+                    'foto' => 'Gagal mengunggah foto. Silakan coba kembali.',
+                ]);
+            }
+
+            $data['foto'] = $fotoBaru;
+        } else {
+            unset($data['foto']);
         }
 
         Prestasi::create($data);
+
         return back()->with('success', 'Prestasi berhasil ditambahkan.');
     }
 
@@ -42,24 +52,47 @@ class PrestasiController extends Controller
             'foto'      => 'nullable|image|max:2048',
         ]);
 
+        $fotoLama = $prestasi->foto;
+
         if ($request->hasFile('foto')) {
-            // hapus foto lama
-            if ($prestasi->foto && Storage::disk('public')->exists($prestasi->foto)) {
-                Storage::disk('public')->delete($prestasi->foto);
+            $fotoBaru = $request->file('foto')->store('prestasi', 'public');
+
+            if (!$fotoBaru) {
+                return back()->withErrors([
+                    'foto' => 'Gagal mengunggah foto. Silakan coba kembali.',
+                ]);
             }
-            $data['foto'] = $request->file('foto')->store('prestasi', 'public');
+
+            $data['foto'] = $fotoBaru;
+        } else {
+            // Pertahankan foto lama jika tidak ada upload baru.
+            unset($data['foto']);
         }
 
         $prestasi->update($data);
+
+        // Hapus foto lama hanya jika foto baru berhasil disimpan.
+        if (
+            $request->hasFile('foto') &&
+            $fotoLama &&
+            $fotoLama !== $prestasi->foto
+        ) {
+            Storage::disk('public')->delete($fotoLama);
+        }
+
         return back()->with('success', 'Prestasi berhasil diperbarui.');
     }
 
     public function destroy(Prestasi $prestasi)
     {
-        if ($prestasi->foto && Storage::disk('public')->exists($prestasi->foto)) {
-            Storage::disk('public')->delete($prestasi->foto);
-        }
+        $fotoLama = $prestasi->foto;
+
         $prestasi->delete();
+
+        if ($fotoLama) {
+            Storage::disk('public')->delete($fotoLama);
+        }
+
         return back()->with('success', 'Prestasi berhasil dihapus.');
     }
 }

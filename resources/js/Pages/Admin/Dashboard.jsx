@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { usePage } from "@inertiajs/react";
 
@@ -16,6 +15,7 @@ import SectionPolling from "@/Components/Admin/SectionPolling";
 import SectionDashboard from "@/Components/Admin/SectionDashboard";
 import SectionProfil from "@/Components/Admin/SectionProfil";
 import SectionMading from "@/Components/Admin/SectionMading";
+import SectionFasilitas from "@/Components/Admin/SectionFasilitas";
 
 const sectionTitles = {
     dashboard: "Dashboard",
@@ -30,6 +30,7 @@ const sectionTitles = {
     pengaturan: "Pengaturan Website",
     akun: "Akun Admin",
     mading: "Moderasi Mading",
+    fasilitas: "Data Fasilitas",
 };
 
 export default function Dashboard({
@@ -48,6 +49,7 @@ export default function Dashboard({
     users,
     profil,
     madings,
+    fasilitas,
 }) {
     const { url } = usePage();
 
@@ -56,7 +58,7 @@ export default function Dashboard({
     const sectionParam = searchParams.get("section");
 
     const [activeSection, setActiveSection] = useState(
-        sectionParam || "dashboard"
+        sectionParam || "dashboard",
     );
 
     // Sinkronisasi section dengan URL
@@ -109,44 +111,33 @@ export default function Dashboard({
             )}
 
             {activeSection === "ekstrakurikuler" && (
-                <SectionEkstrakurikuler
-                    ekstrakurikulers={ekstrakurikulers}
-                />
+                <SectionEkstrakurikuler ekstrakurikulers={ekstrakurikulers} />
             )}
 
-            {activeSection === "berita" && (
-                <SectionBerita beritas={beritas} />
-            )}
+            {activeSection === "berita" && <SectionBerita beritas={beritas} />}
 
-            {activeSection === "agenda" && (
-                <SectionAgenda agendas={agendas} />
-            )}
+            {activeSection === "agenda" && <SectionAgenda agendas={agendas} />}
 
             {activeSection === "prestasi" && (
                 <SectionPrestasi prestasis={prestasis} />
             )}
 
-            {activeSection === "guru" && (
-                <SectionGuru gurus={gurus} />
-            )}
+            {activeSection === "guru" && <SectionGuru gurus={gurus} />}
 
-            {activeSection === "mading" && (
-                <SectionMading madings={madings} />
-            )}
+            {activeSection === "mading" && <SectionMading madings={madings} />}
 
             {activeSection === "polling" && (
                 <SectionPolling polling={polling} />
             )}
 
             {activeSection === "akun" && (
-                <SectionAkun
-                    invitations={invitations}
-                    users={users}
-                />
+                <SectionAkun invitations={invitations} users={users} />
             )}
 
-            {activeSection === "profil" && (
-                <SectionProfil profil={profil} />
+            {activeSection === "profil" && <SectionProfil profil={profil} />}
+
+            {activeSection === "fasilitas" && (
+                <SectionFasilitas fasilitasList={fasilitas} />
             )}
         </AdminLayout>
     );

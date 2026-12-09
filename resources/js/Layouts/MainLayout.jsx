@@ -112,6 +112,14 @@ export default function MainLayout({ children }) {
                                     >
                                         Ekstrakurikuler
                                     </Link>
+                                    <Link
+                                        href="/fasilitas"
+                                        className={`block px-4 py-2 text-sm hover:bg-slate-50 dark:hover:bg-slate-700 hover:text-primary-600 ${
+                                            isActive('/fasilitas') ? "text-primary-600 dark:text-accent-400 font-semibold" : "text-slate-600 dark:text-slate-300"
+                                        }`}
+                                    >
+                                        Fasilitas
+                                    </Link>
                                 </div>
                             </div>
 
@@ -255,6 +263,14 @@ export default function MainLayout({ children }) {
                             >
                                 Ekstrakurikuler
                             </Link>
+                            <Link
+                                href="/fasilitas"
+                                className={`block pl-5 pr-3 py-1.5 text-[13px] rounded-lg transition-colors ${
+                                    isActive('/fasilitas') ? "bg-primary-50 dark:bg-slate-800 text-primary-600 dark:text-accent-400 font-semibold" : "text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
+                                }`}
+                            >
+                                Fasilitas
+                            </Link>
 
                             <p className="px-3 pt-2 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
                                 Kesiswaan
@@ -361,6 +377,7 @@ export default function MainLayout({ children }) {
                                 <Link href="/agenda" className="block text-[10px] sm:text-sm text-slate-400 hover:text-accent-400 transition-colors">Agenda</Link>
                                 <Link href="/prestasi" className="block text-[10px] sm:text-sm text-slate-400 hover:text-accent-400 transition-colors">Prestasi</Link>
                                 <Link href="/galeri-murid" className="block text-[10px] sm:text-sm text-slate-400 hover:text-accent-400 transition-colors">Galeri Murid</Link>
+                                <Link href="/fasilitas" className="block text-[10px] sm:text-sm text-slate-400 hover:text-accent-400 transition-colors">Fasilitas</Link>
                                 <Link href="/ppdb" className="block text-[10px] sm:text-sm text-slate-400 hover:text-accent-400 transition-colors">PPDB</Link>
                                 <Link href="/kontak" className="block text-[10px] sm:text-sm text-slate-400 hover:text-accent-400 transition-colors">Kontak</Link>
                                 <Link href={auth.user ? "/admin" : "/login"} className="block text-[10px] sm:text-sm text-slate-400 hover:text-accent-400 transition-colors">Administrator</Link>

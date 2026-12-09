@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 import {
     Newspaper, UsersThree, Trophy, Calendar, Images, ChartBar,
     ArrowRight, TrendUp, Clock, MapPin, CheckCircle,
-    PencilLine, ChartLine, GraduationCap, Gear, UserCircle, Tent
+    PencilLine, ChartLine, GraduationCap, Gear, UserCircle, Tent, Building
 } from '@phosphor-icons/react';
 
 export default function SectionDashboard({
@@ -36,6 +36,7 @@ export default function SectionDashboard({
         { key: 'profil', label: 'Profil Sekolah', icon: GraduationCap, bg: 'bg-orange-100 dark:bg-orange-900/30', color: 'text-orange-600 dark:text-orange-400' },
         { key: 'pengaturan', label: 'Pengaturan Website', icon: Gear, bg: 'bg-slate-200 dark:bg-slate-700', color: 'text-slate-700 dark:text-slate-300' },
         { key: 'akun', label: 'Akun Admin', icon: UserCircle, bg: 'bg-rose-100 dark:bg-rose-900/30', color: 'text-rose-600 dark:text-rose-400' },
+        { key: 'fasilitas', label: 'Fasilitas', icon: Building, bg: 'bg-green-100 dark:bg-green-900/30', color: 'text-green-600 dark:text-green-400' },
     ];
 
     // Navigasi Aksi Cepat

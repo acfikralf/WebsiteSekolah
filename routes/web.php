@@ -11,8 +11,11 @@ use App\Models\Guru;
 use App\Models\Ekstrakurikuler;
 use App\Models\Prestasi;
 use App\Models\Galeri;
+use App\Http\Controllers\FasilitasController;
 use App\Http\Controllers\MadingController;
 use App\Http\Controllers\Admin\InvitationController;
+use Illuminate\Support\Facades\Storage;
+use App\Models\Fasilitas;
 
 
 Route::get('/', function () {
@@ -40,6 +43,29 @@ Route::get('/', function () {
                 'tanggal' => $prestasi->tanggal->format('Y-m-d'),
                 'foto' => $prestasi->foto,
                 'deskripsi' => $prestasi->deskripsi,
+            ]),
+
+        'fasilitas' => Fasilitas::with('gambars')
+            ->latest()
+            ->take(3)
+            ->get()
+            ->map(fn($fasilitas) => [
+                'id' => $fasilitas->id,
+                'nama' => $fasilitas->nama,
+                'deskripsi_singkat' => $fasilitas->deskripsi_singkat,
+
+                'thumbnail_url' => $fasilitas->thumbnail
+                    ? Storage::disk('public')->url($fasilitas->thumbnail)
+                    : null,
+
+                'jumlah_gambar' => $fasilitas->gambars->count(),
+
+                'gambars' => $fasilitas->gambars->map(fn($gambar) => [
+                    'id' => $gambar->id,
+                    'gambar_url' => $gambar->gambar
+                        ? Storage::disk('public')->url($gambar->gambar)
+                        : null,
+                ]),
             ]),
     ]);
 })->name('home');
@@ -195,6 +221,8 @@ Route::post('/invitation/{token}', [InvitationController::class, 'accept'])
     ->name('invitation.accept.submit');
 //Password Confirm
 
+Route::get('/fasilitas', [FasilitasController::class, 'index'])->name('fasilitas.index');
+Route::get('/fasilitas/{fasilitas}', [FasilitasController::class, 'show'])->name('fasilitas.show');
 
 
 

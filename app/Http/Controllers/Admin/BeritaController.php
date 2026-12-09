@@ -19,11 +19,21 @@ class BeritaController extends Controller
             'kategori'  => 'required|string|max:100',
             'status'    => 'required|in:draft,published',
             'tanggal'   => 'required|date',
-            'gambar'    => 'nullable|image|max:2048', // max 2MB
+            'gambar'    => 'nullable|image|max:2048',
         ]);
 
         if ($request->hasFile('gambar')) {
-            $validated['gambar'] = $request->file('gambar')->store('berita', 'public');
+            $gambarBaru = $request->file('gambar')->store('berita', 'public');
+
+            if (!$gambarBaru) {
+                return back()->withErrors([
+                    'gambar' => 'Gagal mengunggah gambar. Silakan coba kembali.',
+                ]);
+            }
+
+            $validated['gambar'] = $gambarBaru;
+        } else {
+            unset($validated['gambar']);
         }
 
         $validated['slug'] = Str::slug($validated['judul']) . '-' . time();
@@ -45,25 +55,46 @@ class BeritaController extends Controller
             'gambar'    => 'nullable|image|max:2048',
         ]);
 
+        $gambarLama = $berita->gambar;
+
         if ($request->hasFile('gambar')) {
-            // Hapus gambar lama
-            if ($berita->gambar) {
-                Storage::disk('public')->delete($berita->gambar);
+            $gambarBaru = $request->file('gambar')->store('berita', 'public');
+
+            if (!$gambarBaru) {
+                return back()->withErrors([
+                    'gambar' => 'Gagal mengunggah gambar. Silakan coba kembali.',
+                ]);
             }
-            $validated['gambar'] = $request->file('gambar')->store('berita', 'public');
+
+            $validated['gambar'] = $gambarBaru;
+        } else {
+            // Jangan sampai gambar lama tertimpa null.
+            unset($validated['gambar']);
         }
 
         $berita->update($validated);
+
+        // Hapus gambar lama setelah gambar baru berhasil disimpan.
+        if (
+            $request->hasFile('gambar') &&
+            $gambarLama &&
+            $gambarLama !== $berita->gambar
+        ) {
+            Storage::disk('public')->delete($gambarLama);
+        }
 
         return back()->with('success', 'Berita berhasil diperbarui.');
     }
 
     public function destroy(Berita $berita)
     {
-        if ($berita->gambar) {
-            Storage::disk('public')->delete($berita->gambar);
-        }
+        $gambarLama = $berita->gambar;
+
         $berita->delete();
+
+        if ($gambarLama) {
+            Storage::disk('public')->delete($gambarLama);
+        }
 
         return back()->with('success', 'Berita berhasil dihapus.');
     }

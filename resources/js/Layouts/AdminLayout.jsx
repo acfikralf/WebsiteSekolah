@@ -55,6 +55,7 @@ export default function AdminLayout({ children, activeSection, onSectionChange, 
         ],
 
         sekolah: [
+            { key: 'fasilitas', label: 'Fasilitas', icon: 'ph-buildings' },
             { key: 'guru', label: 'Guru', icon: 'ph-users-three' },
             { key: 'statistik', label: 'Statistik', icon: 'ph-chart-line' },
             { key: 'profil', label: 'Profil Sekolah', icon: 'ph-graduation-cap' },

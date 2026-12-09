@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Inertia\Inertia;
 use App\Models\Mading;
 use Illuminate\Support\Facades\Storage;
+use App\Models\Fasilitas;
 
 class SettingController extends Controller
 {
@@ -167,6 +168,31 @@ class SettingController extends Controller
                 'email'         => Setting::get('profil_email', ''),
                 'tahun_berdiri' => Setting::get('profil_tahun_berdiri', ''),
             ],
+
+            'fasilitas' => Fasilitas::with('gambars')
+                ->latest()
+                ->get()
+                ->map(fn($fasilitas) => [
+                    'id' => $fasilitas->id,
+                    'nama' => $fasilitas->nama,
+                    'deskripsi_singkat' => $fasilitas->deskripsi_singkat,
+                    'konten' => $fasilitas->konten,
+
+                    'thumbnail' => $fasilitas->thumbnail,
+                    'thumbnail_url' => $fasilitas->thumbnail
+                        ? Storage::disk('public')->url($fasilitas->thumbnail)
+                        : null,
+
+                    'gambars' => $fasilitas->gambars->map(fn($gambar) => [
+                        'id' => $gambar->id,
+                        'gambar' => $gambar->gambar,
+                        'gambar_url' => $gambar->gambar
+                            ? Storage::disk('public')->url($gambar->gambar)
+                            : null,
+                    ]),
+
+                    'created_at' => $fasilitas->created_at,
+                ]),
 
         ]);
     }
