@@ -1,0 +1,18 @@
+# SMP Islam Watestanjung — pinned SSH host keys, Rumahweb shared hosting.
+# Dibuat: 2026-12-09 dari ssh-keyscan langsung ke 203.175.8.148:2223.
+# Host key adalah kunci PUBLIK server — aman di-commit. JANGAN ganti file ini
+# dengan hasil scan tanpa verifikasi, dan JANGAN bypass dengan
+# StrictHostKeyChecking=no bila deploy gagal "Host key verification failed".
+# Bila Rumahweb merotasi host key (migrasi server): verifikasi fingerprint
+# baru via cPanel / support Rumahweb, update file ini, lalu push ulang.
+# Fingerprint (ssh-keygen -lf) saat file dibuat:
+#   256 SHA256:RoXSQZtGbt+UCe+N0gl28UgBxYhwuMcvAnrutVODjAU [203.175.8.148]:2223 (ECDSA)
+#   3072 SHA256:2OLyalOMseconnBc3lYd2Xca2B6KcoHXvC/mqvi9gDQ [203.175.8.148]:2223 (RSA)
+#   256 SHA256:cZVeFKdlE6p0y+vqVbwgUXGZqamcmmZ/wwCE589bmq4 [203.175.8.148]:2223 (ED25519)
+# Entri untuk IP dan hostname server (server yang sama, kunci yang sama).
+[203.175.8.148]:2223 ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBHzv25+OTIteCpvKSTAyoveUOiwEj9WalUxbvMev6CJgNwWfBotcNJE1jSDaAIv8Me+R6YSBPDbvBijo79OHv0U=
+[lubukraya.iixcp.rumahweb.net]:2223 ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBHzv25+OTIteCpvKSTAyoveUOiwEj9WalUxbvMev6CJgNwWfBotcNJE1jSDaAIv8Me+R6YSBPDbvBijo79OHv0U=
+[203.175.8.148]:2223 ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDRfCDcZuXoVCcga0EyHNV6XQJda65WisOrTmWxcESBYhD9mSElsDPnOcibmWRLZBzrGryAvzYZWpqU31hFuhMrLKXr/N//jOxHVqM5ejw9IhQzK568cbE/I/bVmyn93jy3MJHqSudxTcKuZ00+1bPXsSgScS1dt246f+wWtlY+0NKUmaAHfciiUcwF3GFUp5TS/DYCL7t2fKDedRCy6Fy16+bQYEf4hUvbMjAeNDWvwim69t0+WWbVe5CXT/jka1YjurJj++qOh87O/KXPnSxzkZveYwtfkoHl/NIeVYyYne5K4k/B1ouZYEk6aF5pMssbG3g4fC4ezk8IXoj520ual73+AAkQY2mGFFecRSn4pn/iFrRGTFq6c9KgHb9ktFbw5IiZj7fjnLg5s6LtbykE9GqGAW14X5welJnYREByJhdq6u0hobUmrrNXpjydH1AGh5KW3dZX8Q3JF6JLN97Yp3vXxCh6xjOyavk9DHq5ou2HWhxE/yjuXvIXM43azFE=
+[lubukraya.iixcp.rumahweb.net]:2223 ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDRfCDcZuXoVCcga0EyHNV6XQJda65WisOrTmWxcESBYhD9mSElsDPnOcibmWRLZBzrGryAvzYZWpqU31hFuhMrLKXr/N//jOxHVqM5ejw9IhQzK568cbE/I/bVmyn93jy3MJHqSudxTcKuZ00+1bPXsSgScS1dt246f+wWtlY+0NKUmaAHfciiUcwF3GFUp5TS/DYCL7t2fKDedRCy6Fy16+bQYEf4hUvbMjAeNDWvwim69t0+WWbVe5CXT/jka1YjurJj++qOh87O/KXPnSxzkZveYwtfkoHl/NIeVYyYne5K4k/B1ouZYEk6aF5pMssbG3g4fC4ezk8IXoj520ual73+AAkQY2mGFFecRSn4pn/iFrRGTFq6c9KgHb9ktFbw5IiZj7fjnLg5s6LtbykE9GqGAW14X5welJnYREByJhdq6u0hobUmrrNXpjydH1AGh5KW3dZX8Q3JF6JLN97Yp3vXxCh6xjOyavk9DHq5ou2HWhxE/yjuXvIXM43azFE=
+[203.175.8.148]:2223 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINsdIxkC/evPEdNJu7HEsqpJCVG0rqHewUTjSdmfdYSQ
+[lubukraya.iixcp.rumahweb.net]:2223 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINsdIxkC/evPEdNJu7HEsqpJCVG0rqHewUTjSdmfdYSQ

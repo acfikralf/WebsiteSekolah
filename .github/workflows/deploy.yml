@@ -18,6 +18,20 @@
 # tidak butuh admin/owner. Fork FajarMelfiano/WebsiteSekolah kini
 # hanya cadangan.
 #
+# Perbaikan 9 Des 2026 (2x gagal di Setup SSH key, "SSH keyscan gagal"):
+#   - Host key SSH server di-PIN di .github/ssh/known_hosts (kunci publik,
+#     aman di-commit) + StrictHostKeyChecking=yes. TIDAK ada lagi ssh-keyscan
+#     live tiap run — keyscan tanpa -t membuka 4-5 koneksi paralel sekaligus
+#     dan menabrak limit shared hosting, lalu timeout transien membunuh run.
+#     Bila Rumahweb merotasi host key, deploy gagal tertutup ("Host key
+#     verification failed"): verifikasi fingerprint baru via cPanel/support,
+#     update .github/ssh/known_hosts, push ulang. JANGAN bypass dengan
+#     StrictHostKeyChecking=no.
+#   - Semua perintah scp/ssh deploy dibungkus retry 3x (jeda 15 dtk), KECUALI
+#     deploy.sh yang sengaja TIDAK di-retry buta (backup+migrasi di dalamnya).
+#   - Multiplexing SSH (ControlMaster) di ~/.ssh/config: ~10 koneksi per run
+#     jadi 1 koneksi master. Concurrency group di bawah menyerikan push
+#     beruntun (sudah ada sejak sebelum perbaikan ini).
 # Secrets yang dibutuhkan (repo Settings -> Secrets and variables -> Actions):
 #   SSH_HOST        host SSH server Rumahweb Watestanjung (IP/domain)
 #   SSH_PORT        port SSH (mis. 2223 — konfirmasi, JANGAN pakai port AGRINDO)
@@ -64,10 +78,28 @@ jobs:
 
       - name: Setup SSH key
         run: |
-          mkdir -p ~/.ssh
+          set -eu
+          mkdir -p ~/.ssh ~/.ssh/control
           printf '%s\n' "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
-          ssh-keyscan -p "${{ secrets.SSH_PORT }}" -H "${{ secrets.SSH_HOST }}" >> ~/.ssh/known_hosts
+          # Host key di-pin dari repo, tanpa ssh-keyscan live.
+          cp .github/ssh/known_hosts ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+          ssh-keygen -lf ~/.ssh/known_hosts
+          cat > ~/.ssh/config <<'EOF'
+          Host *
+            StrictHostKeyChecking yes
+            UserKnownHostsFile ~/.ssh/known_hosts
+            IdentityFile ~/.ssh/deploy_key
+            BatchMode yes
+            ConnectTimeout 15
+            ConnectionAttempts 3
+            ServerAliveInterval 15
+            ControlMaster auto
+            ControlPath ~/.ssh/control/%r@%h-%p
+            ControlPersist 180
+          EOF
+          chmod 600 ~/.ssh/config
 
       # Kode di-upload ke staging, BUKAN di-pull dari git di server.
       # Inilah yang membawa perbaikan #1/#3 (yang hanya ada di repo ini)
@@ -84,20 +116,41 @@ jobs:
             --exclude=./public/storage --exclude=./bootstrap/cache \
             --exclude=./storage/framework --exclude=./storage/logs \
             -czf /tmp/watestanjung-code.tar.gz .
-          scp -i ~/.ssh/deploy_key -P "${{ secrets.SSH_PORT }}" \
-            /tmp/watestanjung-code.tar.gz \
-            "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:~/deploy-staging.tar.gz"
-          ssh -i ~/.ssh/deploy_key -p "${{ secrets.SSH_PORT }}" \
-            "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}" \
-            "rm -rf ~/deploy-staging && mkdir -p ~/deploy-staging && tar -xzf ~/deploy-staging.tar.gz -C ~/deploy-staging && rm -f ~/deploy-staging.tar.gz"
+          for i in 1 2 3; do
+            if scp -i ~/.ssh/deploy_key -P "${{ secrets.SSH_PORT }}" \
+              /tmp/watestanjung-code.tar.gz \
+              "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:~/deploy-staging.tar.gz"; then
+              break
+            fi
+            echo "scp upload gagal (percobaan $i/3), tunggu 15 detik..."
+            [ "$i" = "3" ] && exit 1
+            sleep 15
+          done
+          for i in 1 2 3; do
+            if ssh -i ~/.ssh/deploy_key -p "${{ secrets.SSH_PORT }}" \
+              "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}" \
+              "rm -rf ~/deploy-staging && mkdir -p ~/deploy-staging && tar -xzf ~/deploy-staging.tar.gz -C ~/deploy-staging && rm -f ~/deploy-staging.tar.gz"; then
+              break
+            fi
+            echo "ssh extract gagal (percobaan $i/3), tunggu 15 detik..."
+            [ "$i" = "3" ] && exit 1
+            sleep 15
+          done
 
       # Buat direktori target dulu (first-run: ~/website-sekolah belum ada
       # sebelum deploy.sh jalan). Tanpa ini, scp -r ke public/ yang belum
       # ada akan menyalin ISI public/build/ langsung ke public/ (salah).
       - name: Prepare server directories
         run: |
-          ssh -i ~/.ssh/deploy_key -p "${{ secrets.SSH_PORT }}" "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}" \
-            "mkdir -p ~/website-sekolah/public/build ~/deploy-staging"
+          for i in 1 2 3; do
+            if ssh -i ~/.ssh/deploy_key -p "${{ secrets.SSH_PORT }}" "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}" \
+              "mkdir -p ~/website-sekolah/public/build ~/deploy-staging"; then
+              break
+            fi
+            echo "ssh mkdir gagal (percobaan $i/3), tunggu 15 detik..."
+            [ "$i" = "3" ] && exit 1
+            sleep 15
+          done
 
       # Upload SEBELUM deploy.sh: smoke test internal deploy.sh butuh
       # public/build/manifest.json — pada first deploy aset belum ada bila
@@ -111,11 +164,22 @@ jobs:
       # selama upload (scp memakan waktu).
       - name: Upload built assets (public/build)
         run: |
-          scp -i ~/.ssh/deploy_key -P "${{ secrets.SSH_PORT }}" -r public/build/ "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:website-sekolah/public/"
+          for i in 1 2 3; do
+            if scp -i ~/.ssh/deploy_key -P "${{ secrets.SSH_PORT }}" -r public/build/ "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:website-sekolah/public/"; then
+              break
+            fi
+            echo "scp assets gagal (percobaan $i/3), tunggu 15 detik..."
+            [ "$i" = "3" ] && exit 1
+            sleep 15
+          done
 
       # deploy.sh tinggal di repo root (ikut ter-upload ke staging).
       # APP_DIR dipassing eksplisit karena skrip dijalankan dari staging,
       # bukan dari APP_DIR.
+      # deploy.sh SENGAJA tanpa retry buta: di dalamnya ada backup DB + migrasi.
+      # Bila gagal di tengah jalan, ulangi manual setelah baca log — jangan
+      # eksekusi ulang otomatis. Koneksi awal tetap di-retry 3x via
+      # ConnectionAttempts di ~/.ssh/config.
       - name: Deploy on server (deploy.sh)
         run: |
           ssh -i ~/.ssh/deploy_key -p "${{ secrets.SSH_PORT }}" "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}" \
@@ -126,8 +190,15 @@ jobs:
       # Dijalankan SETELAH scp supaya tidak ada jendela downtime.
       - name: Fix asset permissions + prune stale build assets
         run: |
-          ssh -i ~/.ssh/deploy_key -p "${{ secrets.SSH_PORT }}" "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}" \
-            "cd ~/website-sekolah && chmod -R a+rX public/build && ea-php84 scripts/prune-build-assets.php"
+          for i in 1 2 3; do
+            if ssh -i ~/.ssh/deploy_key -p "${{ secrets.SSH_PORT }}" "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}" \
+              "cd ~/website-sekolah && chmod -R a+rX public/build && ea-php84 scripts/prune-build-assets.php"; then
+              break
+            fi
+            echo "ssh fix-permissions gagal (percobaan $i/3), tunggu 15 detik..."
+            [ "$i" = "3" ] && exit 1
+            sleep 15
+          done
 
       # Smoke test eksternal (sudut pandang pengunjung, dari runner).
       # deploy.sh sudah menjalankan smoke test internal di server; yang ini
