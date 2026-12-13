@@ -1,4 +1,3 @@
-
 import { useEffect } from 'react';
 import {
     Newspaper, UsersThree, Trophy, Calendar, Images, ChartBar,
@@ -65,21 +64,21 @@ export default function SectionDashboard({
         <section id="section-dashboard" className="space-y-6">
 
             {/* ===== WELCOME BANNER ===== */}
-            <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary-700 via-primary-600 to-secondary-600 p-6 md:p-8 text-white">
+            <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary-700 via-primary-600 to-secondary-600 p-5 sm:p-6 md:p-8 text-white">
                 <div className="absolute -top-16 -right-16 w-64 h-64 bg-accent-500/20 rounded-full blur-3xl"></div>
                 <div className="absolute -bottom-16 -left-16 w-64 h-64 bg-white/5 rounded-full blur-3xl"></div>
 
                 <div className="relative flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                    <div>
-                        <p className="text-accent-300 text-sm font-medium mb-1 flex items-center gap-1">
+                    <div className="min-w-0">
+                        <p className="text-accent-300 text-xs sm:text-sm font-medium mb-1 flex items-center gap-1">
                             <TrendUp size={16} /> Selamat datang kembali
                         </p>
 
-                        <h2 className="text-2xl md:text-3xl font-display font-bold mb-2">
+                        <h2 className="text-xl sm:text-2xl md:text-3xl font-display font-bold mb-2 leading-tight">
                             Assalamu'alaikum, Administrator 👋
                         </h2>
 
-                        <p className="text-white/80 text-sm max-w-xl">
+                        <p className="text-white/80 text-xs sm:text-sm max-w-xl">
                             Berikut ringkasan aktivitas website SMP Islam Watestanjung hari ini.
                         </p>
                     </div>
@@ -87,7 +86,7 @@ export default function SectionDashboard({
                     <div className="flex gap-3 shrink-0">
                         <a
                             href="/"
-                            className="inline-flex items-center px-4 py-2 bg-white/10 hover:bg-white/20 border border-white/20 rounded-xl text-sm font-medium backdrop-blur-sm transition-colors"
+                            className="inline-flex items-center px-3 sm:px-4 py-2 bg-white/10 hover:bg-white/20 border border-white/20 rounded-xl text-xs sm:text-sm font-medium backdrop-blur-sm transition-colors"
                         >
                             <i className="ph ph-globe mr-2"></i>
                             Lihat Website
@@ -97,8 +96,8 @@ export default function SectionDashboard({
             </div>
 
             {/* ===== AKSI CEPAT ===== */}
-            <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 p-5">
-                <h3 className="font-display font-semibold text-lg text-slate-900 dark:text-white mb-4">
+            <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 p-4 sm:p-5">
+                <h3 className="font-display font-semibold text-base sm:text-lg text-slate-900 dark:text-white mb-3 sm:mb-4">
                     Aksi Cepat
                 </h3>
 
@@ -111,13 +110,13 @@ export default function SectionDashboard({
                                 key={item.key}
                                 type="button"
                                 onClick={() => handleQuickAction(item.key)}
-                                className="flex items-center gap-2 sm:gap-3 p-2.5 sm:p-3 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-primary-400 dark:hover:border-accent-400 hover:shadow-md hover:-translate-y-0.5 transition-all text-left group cursor-pointer"
+                                className="flex items-center gap-2 sm:gap-3 p-2 sm:p-3 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-primary-400 dark:hover:border-accent-400 hover:shadow-md hover:-translate-y-0.5 transition-all text-left group cursor-pointer min-w-0"
                             >
                                 <div className={`w-8 h-8 sm:w-10 sm:h-10 rounded-lg ${item.bg} flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform`}>
                                     <Icon size={18} className={item.color} weight="duotone" />
                                 </div>
 
-                                <span className="text-[11px] sm:text-sm font-medium text-slate-700 dark:text-slate-300 group-hover:text-primary-600 dark:group-hover:text-accent-400 transition-colors leading-tight break-words whitespace-normal">
+                                <span className="text-[10px] sm:text-xs md:text-sm font-medium text-slate-700 dark:text-slate-300 group-hover:text-primary-600 dark:group-hover:text-accent-400 transition-colors leading-tight break-words whitespace-normal min-w-0">
                                     {item.label}
                                 </span>
                             </button>
@@ -127,29 +126,29 @@ export default function SectionDashboard({
             </div>
 
             {/* ===== STAT CARDS ===== */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
                 {statCards.map((card) => {
                     const Icon = card.icon;
 
                     return (
                         <div
                             key={card.key}
-                            className="relative overflow-hidden bg-white dark:bg-slate-900 rounded-xl p-4 shadow-sm border border-slate-200 dark:border-slate-800 hover:shadow-md transition-all hover:-translate-y-1"
+                            className="relative overflow-hidden bg-white dark:bg-slate-900 rounded-xl p-3 sm:p-4 shadow-sm border border-slate-200 dark:border-slate-800 hover:shadow-md transition-all hover:-translate-y-1"
                         >
                             <div className={`absolute inset-0 bg-gradient-to-br ${card.accent} pointer-events-none`}></div>
 
                             <div className="relative">
-                                <div className="flex items-center justify-between mb-3">
-                                    <div className={`w-10 h-10 rounded-lg ${card.iconBg} flex items-center justify-center`}>
-                                        <Icon size={22} className={card.iconColor} weight="duotone" />
+                                <div className="flex items-center justify-between mb-2 sm:mb-3">
+                                    <div className={`w-9 h-9 sm:w-10 sm:h-10 rounded-lg ${card.iconBg} flex items-center justify-center`}>
+                                        <Icon size={20} className={card.iconColor} weight="duotone" />
                                     </div>
                                 </div>
 
-                                <div className="text-2xl font-display font-bold text-slate-900 dark:text-white leading-none">
+                                <div className="text-xl sm:text-2xl font-display font-bold text-slate-900 dark:text-white leading-none">
                                     {stats[card.key] ?? 0}
                                 </div>
 
-                                <div className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                                <div className="mt-1 text-[10px] sm:text-xs text-slate-500 dark:text-slate-400">
                                     {card.label}
                                 </div>
                             </div>
@@ -159,49 +158,49 @@ export default function SectionDashboard({
             </div>
 
             {/* ===== ROW 1: BERITA + AGENDA ===== */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
 
                 {/* Berita Terbaru */}
-                <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 p-5">
-                    <div className="flex items-center justify-between mb-4">
-                        <h3 className="font-display font-semibold text-lg text-slate-900 dark:text-white flex items-center gap-2">
-                            <Newspaper size={20} className="text-primary-600 dark:text-accent-400" />
-                            Berita Terbaru
+                <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 p-4 sm:p-5">
+                    <div className="flex items-center justify-between gap-2 mb-3 sm:mb-4">
+                        <h3 className="font-display font-semibold text-base sm:text-lg text-slate-900 dark:text-white flex items-center gap-2 min-w-0">
+                            <Newspaper size={18} className="text-primary-600 dark:text-accent-400 shrink-0" />
+                            <span className="truncate">Berita Terbaru</span>
                         </h3>
 
                         <button
                             type="button"
                             onClick={() => handleQuickAction('berita')}
-                            className="text-xs font-medium text-primary-600 dark:text-accent-400 hover:underline flex items-center gap-1"
+                            className="text-[10px] sm:text-xs font-medium text-primary-600 dark:text-accent-400 hover:underline flex items-center gap-1 shrink-0"
                         >
                             Lihat semua <ArrowRight size={12} />
                         </button>
                     </div>
 
                     {recentBerita.length === 0 ? (
-                        <p className="text-sm text-slate-500 dark:text-slate-400 py-6 text-center">
+                        <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 py-6 text-center">
                             Belum ada berita.
                         </p>
                     ) : (
-                        <div className="space-y-3">
+                        <div className="space-y-2 sm:space-y-3">
                             {recentBerita.map((item) => {
                                 const isPublished = ['published', 'Published'].includes(item.status);
 
                                 return (
-                                    <div key={item.id} className="flex items-center gap-3 p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
-                                        <div className="w-2 h-2 bg-accent-500 rounded-full shrink-0"></div>
+                                    <div key={item.id} className="flex items-center gap-2 sm:gap-3 p-1.5 sm:p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                                        <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-accent-500 rounded-full shrink-0"></div>
 
                                         <div className="flex-1 min-w-0">
-                                            <p className="text-sm font-medium truncate text-slate-900 dark:text-white">
+                                            <p className="text-xs sm:text-sm font-medium truncate text-slate-900 dark:text-white">
                                                 {item.judul}
                                             </p>
 
-                                            <p className="text-xs text-slate-500 dark:text-slate-400">
+                                            <p className="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">
                                                 {fmtTanggal(item.tanggal)}
                                             </p>
                                         </div>
 
-                                        <span className={`text-[10px] px-2 py-1 rounded-full shrink-0 font-medium ${
+                                        <span className={`text-[9px] sm:text-[10px] px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-full shrink-0 font-medium ${
                                             isPublished
                                                 ? 'bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400'
                                                 : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300'
@@ -216,47 +215,47 @@ export default function SectionDashboard({
                 </div>
 
                 {/* Agenda Terdekat */}
-                <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 p-5">
-                    <div className="flex items-center justify-between mb-4">
-                        <h3 className="font-display font-semibold text-lg text-slate-900 dark:text-white flex items-center gap-2">
-                            <Calendar size={20} className="text-primary-600 dark:text-accent-400" />
-                            Agenda Terdekat
+                <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 p-4 sm:p-5">
+                    <div className="flex items-center justify-between mb-3 sm:mb-4">
+                        <h3 className="font-display font-semibold text-base sm:text-lg text-slate-900 dark:text-white flex items-center gap-2 min-w-0">
+                            <Calendar size={18} className="text-primary-600 dark:text-accent-400 shrink-0" />
+                            <span className="truncate">Agenda Terdekat</span>
                         </h3>
                     </div>
 
                     {recentAgenda.length === 0 ? (
-                        <p className="text-sm text-slate-500 dark:text-slate-400 py-6 text-center">
+                        <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 py-6 text-center">
                             Tidak ada agenda terdekat.
                         </p>
                     ) : (
-                        <div className="space-y-3">
+                        <div className="space-y-2 sm:space-y-3">
                             {recentAgenda.map((item) => {
                                 const d = new Date(item.tanggal);
                                 const day = String(d.getUTCDate()).padStart(2, '0');
                                 const month = d.toLocaleString('id-ID', { month: 'short', timeZone: 'UTC' });
 
                                 return (
-                                    <div key={item.id} className="flex items-center gap-3 p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
-                                        <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-accent-400 rounded-lg flex flex-col items-center justify-center shrink-0">
-                                            <span className="text-base font-bold leading-none">{day}</span>
-                                            <span className="text-[10px] uppercase mt-0.5">{month}</span>
+                                    <div key={item.id} className="flex items-center gap-2 sm:gap-3 p-1.5 sm:p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                                        <div className="w-10 h-10 sm:w-12 sm:h-12 bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-accent-400 rounded-lg flex flex-col items-center justify-center shrink-0">
+                                            <span className="text-sm sm:text-base font-bold leading-none">{day}</span>
+                                            <span className="text-[8px] sm:text-[10px] uppercase mt-0.5">{month}</span>
                                         </div>
 
                                         <div className="min-w-0 flex-1">
-                                            <p className="text-sm font-medium truncate text-slate-900 dark:text-white">
+                                            <p className="text-xs sm:text-sm font-medium truncate text-slate-900 dark:text-white">
                                                 {item.judul}
                                             </p>
 
-                                            <div className="flex flex-wrap gap-x-3 gap-y-0.5 mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                                            <div className="flex flex-wrap gap-x-2 sm:gap-x-3 gap-y-0.5 mt-0.5 text-[10px] sm:text-xs text-slate-500 dark:text-slate-400">
                                                 {item.waktu && (
                                                     <span className="inline-flex items-center gap-1">
-                                                        <Clock size={12} /> {item.waktu}
+                                                        <Clock size={11} className="shrink-0" /> {item.waktu}
                                                     </span>
                                                 )}
 
                                                 {item.lokasi && (
-                                                    <span className="inline-flex items-center gap-1 truncate">
-                                                        <MapPin size={12} /> {item.lokasi}
+                                                    <span className="inline-flex items-center gap-1 min-w-0">
+                                                        <MapPin size={11} className="shrink-0" /> <span className="truncate">{item.lokasi}</span>
                                                     </span>
                                                 )}
                                             </div>
@@ -270,25 +269,25 @@ export default function SectionDashboard({
             </div>
 
             {/* ===== ROW 2: PRESTASI + POLLING ===== */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
 
                 {/* Prestasi Terbaru */}
-                <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 p-5">
-                    <div className="flex items-center justify-between mb-4">
-                        <h3 className="font-display font-semibold text-lg text-slate-900 dark:text-white flex items-center gap-2">
-                            <Trophy size={20} className="text-primary-600 dark:text-accent-400" />
-                            Prestasi Terbaru
+                <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 p-4 sm:p-5">
+                    <div className="flex items-center justify-between mb-3 sm:mb-4">
+                        <h3 className="font-display font-semibold text-base sm:text-lg text-slate-900 dark:text-white flex items-center gap-2 min-w-0">
+                            <Trophy size={18} className="text-primary-600 dark:text-accent-400 shrink-0" />
+                            <span className="truncate">Prestasi Terbaru</span>
                         </h3>
                     </div>
 
                     {recentPrestasi.length === 0 ? (
-                        <p className="text-sm text-slate-500 dark:text-slate-400 py-6 text-center">
+                        <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 py-6 text-center">
                             Belum ada prestasi.
                         </p>
                     ) : (
-                        <div className="grid grid-cols-2 gap-3">
+                        <div className="grid grid-cols-2 gap-2 sm:gap-3">
                             {recentPrestasi.map((item) => (
-                                <div key={item.id} className="group rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50">
+                                <div key={item.id} className="group rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 min-w-0">
                                     <div className="aspect-video bg-slate-200 dark:bg-slate-700 overflow-hidden">
                                         {item.foto_url ? (
                                             <img
@@ -298,17 +297,17 @@ export default function SectionDashboard({
                                             />
                                         ) : (
                                             <div className="w-full h-full flex items-center justify-center text-slate-400">
-                                                <Trophy size={28} />
+                                                <Trophy size={24} />
                                             </div>
                                         )}
                                     </div>
 
-                                    <div className="p-2.5">
-                                        <p className="text-xs font-medium text-slate-900 dark:text-white line-clamp-2 leading-snug">
+                                    <div className="p-2 sm:p-2.5">
+                                        <p className="text-[10px] sm:text-xs font-medium text-slate-900 dark:text-white line-clamp-2 leading-snug">
                                             {item.judul}
                                         </p>
 
-                                        <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-1 truncate">
+                                        <p className="text-[9px] sm:text-[10px] text-slate-500 dark:text-slate-400 mt-1 truncate">
                                             {item.siswa}
                                         </p>
                                     </div>
@@ -319,15 +318,15 @@ export default function SectionDashboard({
                 </div>
 
                 {/* Polling */}
-                <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 p-5">
-                    <div className="flex items-center justify-between mb-4">
-                        <h3 className="font-display font-semibold text-lg text-slate-900 dark:text-white flex items-center gap-2">
-                            <ChartBar size={20} className="text-primary-600 dark:text-accent-400" />
-                            Hasil Polling
+                <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 p-4 sm:p-5">
+                    <div className="flex items-center justify-between gap-2 mb-3 sm:mb-4">
+                        <h3 className="font-display font-semibold text-base sm:text-lg text-slate-900 dark:text-white flex items-center gap-2 min-w-0">
+                            <ChartBar size={18} className="text-primary-600 dark:text-accent-400 shrink-0" />
+                            <span className="truncate">Hasil Polling</span>
                         </h3>
 
                         {polling?.aktif && (
-                            <span className="text-[10px] bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 px-2 py-1 rounded-full font-medium flex items-center gap-1">
+                            <span className="text-[9px] sm:text-[10px] bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-full font-medium flex items-center gap-1 shrink-0">
                                 <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse"></span>
                                 Aktif
                             </span>
@@ -335,29 +334,29 @@ export default function SectionDashboard({
                     </div>
 
                     {!polling ? (
-                        <p className="text-sm text-slate-500 dark:text-slate-400 py-6 text-center">
+                        <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 py-6 text-center">
                             Belum ada polling.
                         </p>
                     ) : (
                         <>
-                            <p className="text-sm text-slate-700 dark:text-slate-300 italic mb-4 leading-snug">
+                            <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 italic mb-3 sm:mb-4 leading-snug">
                                 "{polling.pertanyaan}"
                             </p>
 
                             {topPollingOption && totalVotes > 0 && (
-                                <div className="mb-4 p-3 bg-accent-50 dark:bg-accent-900/20 border border-accent-200 dark:border-accent-800 rounded-lg flex items-center gap-2">
-                                    <CheckCircle size={18} className="text-accent-600 dark:text-accent-400 shrink-0" weight="fill" />
+                                <div className="mb-3 sm:mb-4 p-2.5 sm:p-3 bg-accent-50 dark:bg-accent-900/20 border border-accent-200 dark:border-accent-800 rounded-lg flex items-center gap-2">
+                                    <CheckCircle size={16} className="text-accent-600 dark:text-accent-400 shrink-0" weight="fill" />
 
                                     <div className="min-w-0">
-                                        <p className="text-xs text-slate-500 dark:text-slate-400">Pilihan terbanyak</p>
-                                        <p className="text-sm font-semibold text-slate-900 dark:text-white truncate">
+                                        <p className="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400">Pilihan terbanyak</p>
+                                        <p className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white truncate">
                                             {topPollingOption.opsi}
                                         </p>
                                     </div>
                                 </div>
                             )}
 
-                            <div className="space-y-3">
+                            <div className="space-y-2.5 sm:space-y-3">
                                 {polling.options?.map((opt) => {
                                     const percent = totalVotes > 0
                                         ? Math.round((opt.votes / totalVotes) * 100)
@@ -365,12 +364,12 @@ export default function SectionDashboard({
 
                                     return (
                                         <div key={opt.id}>
-                                            <div className="flex justify-between text-xs mb-1">
-                                                <span className="text-slate-600 dark:text-slate-400 truncate">
+                                            <div className="flex justify-between text-[10px] sm:text-xs mb-1 gap-2">
+                                                <span className="text-slate-600 dark:text-slate-400 truncate min-w-0">
                                                     {opt.opsi}
                                                 </span>
 
-                                                <span className="font-medium text-slate-900 dark:text-white shrink-0 ml-2">
+                                                <span className="font-medium text-slate-900 dark:text-white shrink-0">
                                                     {opt.votes} ({percent}%)
                                                 </span>
                                             </div>
@@ -386,7 +385,7 @@ export default function SectionDashboard({
                                 })}
                             </div>
 
-                            <p className="mt-4 text-xs text-slate-400 text-center">
+                            <p className="mt-3 sm:mt-4 text-[10px] sm:text-xs text-slate-400 text-center">
                                 Total {totalVotes} suara dari pengunjung
                             </p>
                         </>

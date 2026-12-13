@@ -1,4 +1,3 @@
-
 import { Link } from '@inertiajs/react';
 import useReveal from '@/hooks/useReveal';
 import {
@@ -35,8 +34,8 @@ export default function SectionFasilitas({ fasilitas = [] }) {
                     </p>
                 </div>
 
-                {/* Grid Fasilitas */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
+                {/* Grid Fasilitas — responsif ala Berita */}
+                <div className="grid grid-cols-3 md:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-6 md:gap-8">
 
                     {fasilitas.map((item) => (
                         <Link
@@ -45,52 +44,54 @@ export default function SectionFasilitas({ fasilitas = [] }) {
                             className="group bg-slate-50 dark:bg-slate-800 rounded-lg sm:rounded-2xl overflow-hidden shadow-sm border border-slate-200 dark:border-slate-700 hover:shadow-xl hover:border-primary-300 dark:hover:border-primary-700 transition-all duration-300 flex flex-col reveal"
                         >
                             {/* Gambar / Placeholder */}
-                            <div className="relative aspect-[4/3] overflow-hidden bg-slate-200 dark:bg-slate-700">
+                            <div className="relative overflow-hidden bg-slate-200 dark:bg-slate-700">
 
                                 {item.thumbnail_url ? (
                                     <img
                                         src={item.thumbnail_url}
                                         alt={item.nama}
-                                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                                        className="w-full h-20 sm:h-48 object-cover group-hover:scale-110 transition-transform duration-700"
                                         loading="lazy"
                                     />
                                 ) : (
-                                    <div className="w-full h-full flex flex-col items-center justify-center gap-2 text-slate-400 dark:text-slate-500">
+                                    <div className="w-full h-20 sm:h-48 flex flex-col items-center justify-center gap-1 sm:gap-2 text-slate-400 dark:text-slate-500">
                                         <Buildings
-                                            size={28}
+                                            size={16}
                                             className="sm:w-12 sm:h-12"
                                             weight="duotone"
                                         />
-                                        <span className="text-[9px] sm:text-sm">
+                                        <span className="text-[7px] sm:text-sm">
                                             Belum ada thumbnail
                                         </span>
                                     </div>
                                 )}
 
                                 {/* Jumlah Foto */}
-                                <span className="absolute bottom-2 left-2 sm:bottom-3 sm:left-3 flex items-center gap-1.5 bg-black/70 backdrop-blur-sm text-white text-[8px] sm:text-xs font-semibold px-2 sm:px-3 py-1 sm:py-1.5 rounded-md">
+                                <span className="absolute bottom-1 left-1 sm:bottom-3 sm:left-3 flex items-center gap-0.5 sm:gap-1.5 bg-black/70 backdrop-blur-sm text-white text-[7px] sm:text-xs font-semibold px-1 sm:px-3 py-0.5 sm:py-1.5 rounded sm:rounded-md">
                                     <ImageIcon
-                                        size={12}
+                                        size={9}
                                         className="sm:w-4 sm:h-4"
                                     />
-                                    {item.jumlah_gambar ?? item.gambars?.length ?? 0} Foto Galeri
+                                    {item.jumlah_gambar ?? item.gambars?.length ?? 0}
+                                    <span className="hidden sm:inline"> Foto Galeri</span>
                                 </span>
                             </div>
 
                             {/* Konten */}
-                            <div className="p-3 sm:p-5 flex flex-col flex-grow">
+                            <div className="p-2 sm:p-6 flex flex-col flex-grow">
 
-                                <h3 className="font-display font-bold text-sm sm:text-xl text-slate-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-accent-400 transition-colors line-clamp-2 mb-2 sm:mb-3">
+                                <h3 className="font-display font-bold text-[11px] sm:text-xl text-slate-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-accent-400 transition-colors leading-snug line-clamp-2 mb-1 sm:mb-2">
                                     {item.nama}
                                 </h3>
 
-                                <p className="text-[10px] sm:text-sm text-slate-600 dark:text-slate-400 line-clamp-3 leading-relaxed flex-grow">
+                                {/* Deskripsi dikecilkan di HP & dibatasi 2 baris */}
+                                <p className="text-[8px] sm:text-base text-slate-600 dark:text-slate-400 line-clamp-2 sm:line-clamp-none flex-grow leading-tight">
                                     {item.deskripsi_singkat ||
                                         'Informasi fasilitas sekolah.'}
                                 </p>
 
-                                {/* Lihat Detail */}
-                                <div className="flex items-center justify-between mt-4 sm:mt-5 pt-3 sm:pt-4 border-t border-slate-200 dark:border-slate-700">
+                                {/* Lihat Detail — disembunyikan di HP seperti Berita */}
+                                <div className="hidden sm:flex items-center justify-between mt-4 sm:mt-5 pt-3 sm:pt-4 border-t border-slate-200 dark:border-slate-700">
                                     <span className="text-[10px] sm:text-sm font-semibold text-primary-600 dark:text-accent-400">
                                         Lihat Detail
                                     </span>

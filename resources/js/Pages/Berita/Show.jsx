@@ -1,6 +1,6 @@
 import { Head, Link } from '@inertiajs/react';
 import MainLayout from '@/Layouts/MainLayout';
-import { CalendarDots, ArrowLeft, Tag, User, ArrowRight } from '@phosphor-icons/react';
+import { CalendarDots, ArrowLeft, Tag, ArrowRight, Newspaper } from '@phosphor-icons/react';
 
 export default function BeritaShow({ berita, beritaLainnya = [] }) {
     // Format tanggal
@@ -71,43 +71,85 @@ export default function BeritaShow({ berita, beritaLainnya = [] }) {
                 </div>
             </div>
 
-            {/* Rekomendasi Berita Lainnya */}
+            {/* Berita Lainnya */}
             {beritaLainnya.length > 0 && (
-                <div className="bg-slate-50 dark:bg-slate-950 py-16 border-t border-slate-200 dark:border-slate-800">
+                <section className="bg-white dark:bg-slate-900 py-16 border-t border-slate-200 dark:border-slate-800">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                        <div className="flex items-center justify-between mb-8">
-                            <h2 className="text-2xl font-display font-bold text-slate-900 dark:text-white">
+                        <div className="text-center mb-10">
+                            <span className="text-primary-600 dark:text-accent-400 font-semibold text-sm tracking-wider uppercase">
+                                Jelajahi
+                            </span>
+
+                            <h2 className="text-2xl md:text-3xl font-display font-bold text-slate-900 dark:text-white mt-2">
                                 Berita Lainnya
                             </h2>
-                            <Link href="/berita" className="text-primary-600 dark:text-accent-400 font-medium hover:underline flex items-center gap-1">
-                                Lihat Semua <ArrowRight size={16} />
-                            </Link>
+
+                            <div className="w-16 h-1 bg-primary-500 dark:bg-accent-400 mx-auto rounded-full mt-4" />
+
+                            <p className="text-slate-500 dark:text-slate-400 mt-4 max-w-xl mx-auto">
+                                Simak berbagai kabar terbaru, kegiatan, dan prestasi
+                                lainnya dari SMP Islam Watestanjung.
+                            </p>
                         </div>
-                        
-                        <div className="grid md:grid-cols-3 gap-6">
+
+                        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
                             {beritaLainnya.map((item) => (
-                                <Link key={item.id} href={`/berita/${item.id}`} className="group bg-white dark:bg-slate-900 rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all border border-slate-200 dark:border-slate-800 flex flex-col">
-                                    <div className="relative h-48 overflow-hidden bg-slate-100 dark:bg-slate-800">
+                                <Link
+                                    key={item.id}
+                                    href={`/berita/${item.id}`}
+                                    className="group bg-slate-50 dark:bg-slate-800 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 hover:border-primary-400 dark:hover:border-accent-400 hover:shadow-lg transition-all duration-300"
+                                >
+                                    <div className="aspect-[16/9] bg-slate-100 dark:bg-slate-700 overflow-hidden flex items-center justify-center">
                                         {item.gambar_url ? (
-                                            <img src={item.gambar_url} alt={item.judul} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                                            <img
+                                                src={item.gambar_url}
+                                                alt={item.judul}
+                                                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                            />
                                         ) : (
-                                            <div className="w-full h-full flex items-center justify-center text-slate-400">
-                                                <i className="ph ph-image text-4xl"></i>
-                                            </div>
+                                            <Newspaper
+                                                size={40}
+                                                className="text-slate-400"
+                                            />
                                         )}
                                     </div>
-                                    <div className="p-5 flex flex-col flex-grow">
-                                        <span className="text-xs text-primary-600 dark:text-accent-400 font-medium mb-2">{item.kategori}</span>
-                                        <h3 className="font-display font-bold text-slate-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-accent-400 transition-colors line-clamp-2 mb-2">
+
+                                    <div className="p-5">
+                                        <span className="text-xs text-primary-600 dark:text-accent-400 font-medium">
+                                            {item.kategori}
+                                        </span>
+
+                                        <h3 className="font-display font-bold text-lg text-slate-900 dark:text-white mb-2 mt-1 group-hover:text-primary-600 dark:group-hover:text-accent-400 transition-colors line-clamp-2">
                                             {item.judul}
                                         </h3>
-                                        <p className="text-sm text-slate-500 mt-auto">{formatTanggal(item.tanggal)}</p>
+
+                                        <p className="text-sm text-slate-500 dark:text-slate-400 line-clamp-2 mb-4">
+                                            {formatTanggal(item.tanggal)}
+                                        </p>
+
+                                        <span className="inline-flex items-center text-sm font-medium text-primary-600 dark:text-accent-400">
+                                            Baca Selengkapnya
+                                            <ArrowRight
+                                                size={16}
+                                                className="ml-2 group-hover:translate-x-1 transition-transform"
+                                            />
+                                        </span>
                                     </div>
                                 </Link>
                             ))}
                         </div>
+
+                        <div className="text-center mt-10">
+                            <Link
+                                href="/berita"
+                                className="inline-flex items-center gap-2 text-primary-600 dark:text-accent-400 hover:text-primary-700 dark:hover:text-accent-300 font-semibold transition-colors"
+                            >
+                                Lihat Semua Berita
+                                <ArrowRight size={18} />
+                            </Link>
+                        </div>
                     </div>
-                </div>
+                </section>
             )}
         </MainLayout>
     );

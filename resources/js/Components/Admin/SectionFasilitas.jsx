@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from 'react';
 import { useForm, router } from '@inertiajs/react';
 import Modal from '@/Components/Modal';
@@ -257,35 +256,37 @@ export default function SectionFasilitas({ fasilitasList = [] }) {
                 </button>
             </div>
 
-            {/* STATISTICS */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="flex items-center gap-4 p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl">
-                    <div className="w-12 h-12 flex items-center justify-center rounded-xl bg-primary-50 dark:bg-primary-500/10 text-primary-600 dark:text-primary-400">
-                        <Buildings size={25} weight="duotone" />
+            {/* STATISTICS — selalu 2 kolom (jejer) di semua ukuran */}
+            <div className="grid grid-cols-2 gap-3 sm:gap-4">
+                <div className="flex items-center gap-3 sm:gap-4 p-4 sm:p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl">
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 shrink-0 flex items-center justify-center rounded-xl bg-primary-50 dark:bg-primary-500/10 text-primary-600 dark:text-primary-400">
+                        <Buildings size={22} className="sm:hidden" weight="duotone" />
+                        <Buildings size={25} className="hidden sm:block" weight="duotone" />
                     </div>
 
-                    <div>
-                        <p className="text-sm text-slate-500 dark:text-slate-400">
+                    <div className="min-w-0">
+                        <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 truncate">
                             Total Fasilitas
                         </p>
 
-                        <p className="text-2xl font-bold text-slate-900 dark:text-white">
+                        <p className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
                             {fasilitasList.length}
                         </p>
                     </div>
                 </div>
 
-                <div className="flex items-center gap-4 p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl">
-                    <div className="w-12 h-12 flex items-center justify-center rounded-xl bg-sky-50 dark:bg-sky-500/10 text-sky-600 dark:text-sky-400">
-                        <Images size={25} weight="duotone" />
+                <div className="flex items-center gap-3 sm:gap-4 p-4 sm:p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl">
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 shrink-0 flex items-center justify-center rounded-xl bg-sky-50 dark:bg-sky-500/10 text-sky-600 dark:text-sky-400">
+                        <Images size={22} className="sm:hidden" weight="duotone" />
+                        <Images size={25} className="hidden sm:block" weight="duotone" />
                     </div>
 
-                    <div>
-                        <p className="text-sm text-slate-500 dark:text-slate-400">
+                    <div className="min-w-0">
+                        <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 truncate">
                             Total Foto Galeri
                         </p>
 
-                        <p className="text-2xl font-bold text-slate-900 dark:text-white">
+                        <p className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
                             {fasilitasList.reduce(
                                 (total, item) =>
                                     total + (item.gambars?.length || 0),
@@ -324,9 +325,9 @@ export default function SectionFasilitas({ fasilitasList = [] }) {
                 </div>
             </div>
 
-            {/* FACILITY CARDS */}
+            {/* FACILITY CARDS — responsif ala tabel berita */}
             {filteredFasilitas.length > 0 ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+                <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
                     {filteredFasilitas.map((item) => (
                         <div
                             key={item.id}
@@ -340,9 +341,10 @@ export default function SectionFasilitas({ fasilitasList = [] }) {
                                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                     />
                                 ) : (
-                                    <div className="w-full h-full flex flex-col items-center justify-center text-slate-400 gap-2">
-                                        <ImageIcon size={38} weight="duotone" />
-                                        <span className="text-xs">
+                                    <div className="w-full h-full flex flex-col items-center justify-center text-slate-400 gap-1 sm:gap-2">
+                                        <ImageIcon size={26} className="sm:hidden" />
+                                        <ImageIcon size={38} className="hidden sm:block" weight="duotone" />
+                                        <span className="text-[10px] sm:text-xs">
                                             Belum ada thumbnail
                                         </span>
                                     </div>
@@ -350,42 +352,46 @@ export default function SectionFasilitas({ fasilitasList = [] }) {
 
                                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
 
-                                <div className="absolute bottom-3 left-3 flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-black/50 backdrop-blur-md text-white text-xs font-medium">
-                                    <Images size={15} />
-                                    {item.gambars?.length || 0} Foto Galeri
+                                <div className="absolute bottom-2 left-2 sm:bottom-3 sm:left-3 flex items-center gap-1 sm:gap-1.5 px-1.5 sm:px-3 py-1 sm:py-1.5 rounded-md sm:rounded-lg bg-black/50 backdrop-blur-md text-white text-[10px] sm:text-xs font-medium">
+                                    <Images size={12} className="sm:hidden" />
+                                    <Images size={15} className="hidden sm:block" />
+                                    {item.gambars?.length || 0}
+                                    <span className="hidden sm:inline">Foto Galeri</span>
                                 </div>
                             </div>
 
-                            <div className="p-5">
-                                <div className="min-h-[85px]">
-                                    <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2 line-clamp-1">
+                            <div className="p-3 sm:p-5">
+                                <div className="min-h-0 sm:min-h-[85px]">
+                                    <h3 className="text-sm sm:text-lg font-bold text-slate-900 dark:text-white mb-0 sm:mb-2 line-clamp-1">
                                         {item.nama}
                                     </h3>
 
-                                    <p className="text-sm leading-relaxed text-slate-500 dark:text-slate-400 line-clamp-2">
+                                    {/* Deskripsi disembunyikan di mobile, muncul di sm+ */}
+                                    <p className="hidden sm:block text-sm leading-relaxed text-slate-500 dark:text-slate-400 line-clamp-2">
                                         {item.deskripsi_singkat || 'Belum ada deskripsi fasilitas.'}
                                     </p>
                                 </div>
 
-                                <div className="flex items-center justify-between pt-4 mt-3 border-t border-slate-100 dark:border-slate-800">
-
-                                    <div className="flex items-center gap-2">
+                                <div className="flex items-center justify-between pt-2 sm:pt-4 mt-2 sm:mt-3 border-t border-slate-100 dark:border-slate-800">
+                                    <div className="flex items-center gap-1 sm:gap-2 w-full">
                                         <button
                                             type="button"
                                             onClick={() => openEdit(item)}
-                                            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-primary-50 dark:bg-primary-500/10 text-primary-600 dark:text-primary-400 hover:bg-primary-100 dark:hover:bg-primary-500/20 text-xs font-semibold transition-colors"
+                                            className="inline-flex items-center justify-center gap-1 sm:gap-1.5 flex-1 sm:flex-none px-2 sm:px-3 py-1.5 sm:py-2 rounded-lg bg-primary-50 dark:bg-primary-500/10 text-primary-600 dark:text-primary-400 hover:bg-primary-100 dark:hover:bg-primary-500/20 text-[10px] sm:text-xs font-semibold transition-colors"
                                         >
-                                            <PencilSimple size={16} />
+                                            <PencilSimple size={14} className="sm:hidden" />
+                                            <PencilSimple size={16} className="hidden sm:block" />
                                             Edit
                                         </button>
 
                                         <button
                                             type="button"
                                             onClick={() => handleDeleteClick(item)}
-                                            className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-red-50 dark:bg-red-500/10 text-red-500 hover:bg-red-100 dark:hover:bg-red-500/20 transition-colors"
+                                            className="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-lg bg-red-50 dark:bg-red-500/10 text-red-500 hover:bg-red-100 dark:hover:bg-red-500/20 transition-colors"
                                             title="Hapus fasilitas"
                                         >
-                                            <Trash size={17} />
+                                            <Trash size={15} className="sm:hidden" />
+                                            <Trash size={17} className="hidden sm:block" />
                                         </button>
                                     </div>
                                 </div>
