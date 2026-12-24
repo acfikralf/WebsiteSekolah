@@ -1,4 +1,3 @@
-
 import { useEffect, useRef, useState } from 'react';
 import { useForm, router } from '@inertiajs/react';
 import {
@@ -152,24 +151,19 @@ export default function SectionGuru({ gurus = [] }) {
             ? route('admin.guru.update', editing.id)
             : route('admin.guru.store');
 
-        /*
-         * PENTING:
-         * Saat edit tanpa foto baru, data.foto bernilai null.
-         * Backend tidak boleh menerima foto null untuk menimpa foto lama.
-         *
-         * Kita hapus field foto dari payload jika tidak ada file baru.
-         */
-        const payload = { ...data };
-
-        if (!payload.foto) {
-            delete payload.foto;
-        }
-
         post(url, {
-            data: payload,
             forceFormData: true,
             preserveScroll: true,
+            transform: (formData) => {
+                const { foto, ...rest } = formData;
 
+                // Hanya kirim foto jika ada file baru
+                if (foto instanceof File) {
+                    return { ...rest, foto };
+                }
+
+                return rest;
+            },
             onSuccess: () => {
                 closeModal();
             },

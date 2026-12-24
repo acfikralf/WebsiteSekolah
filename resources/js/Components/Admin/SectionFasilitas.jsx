@@ -46,16 +46,17 @@ export default function SectionFasilitas({ fasilitasList = [] }) {
         _method: 'post',
     });
 
-    // Membersihkan object URL ketika komponen dibersihkan
+    // Revoke object URL hanya saat komponen unmount
     useEffect(() => {
         return () => {
-            previewGambars.forEach((src) => URL.revokeObjectURL(src));
+            previewGambars.forEach((item) => URL.revokeObjectURL(item.url));
 
             if (previewThumb?.startsWith('blob:')) {
                 URL.revokeObjectURL(previewThumb);
             }
         };
-    }, [previewGambars, previewThumb]);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
 
     // Pencarian fasilitas
     const filteredFasilitas = fasilitasList.filter((item) =>
@@ -65,6 +66,7 @@ export default function SectionFasilitas({ fasilitasList = [] }) {
     // Tambah fasilitas
     const openCreate = () => {
         reset();
+        setData('_method', 'post');
         setEditing(null);
         setPreviewThumb(null);
         setPreviewGambars([]);
@@ -136,7 +138,6 @@ export default function SectionFasilitas({ fasilitasList = [] }) {
             ...newPreviews,
         ]);
 
-        // Memungkinkan memilih file yang sama kembali
         e.target.value = '';
     };
 
@@ -165,6 +166,22 @@ export default function SectionFasilitas({ fasilitasList = [] }) {
         post(url, {
             forceFormData: true,
             preserveScroll: true,
+            transform: (formData) => {
+                const { thumbnail, gambars, ...rest } = formData;
+                const result = { ...rest };
+
+                // Hanya kirim thumbnail jika ada file baru
+                if (thumbnail) {
+                    result.thumbnail = thumbnail;
+                }
+
+                // Hanya kirim gambars jika ada file baru
+                if (gambars && gambars.length > 0) {
+                    result.gambars = gambars;
+                }
+
+                return result;
+            },
             onSuccess: () => closeModal(),
         });
     };
@@ -256,7 +273,7 @@ export default function SectionFasilitas({ fasilitasList = [] }) {
                 </button>
             </div>
 
-            {/* STATISTICS — selalu 2 kolom (jejer) di semua ukuran */}
+            {/* STATISTICS */}
             <div className="grid grid-cols-2 gap-3 sm:gap-4">
                 <div className="flex items-center gap-3 sm:gap-4 p-4 sm:p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl">
                     <div className="w-10 h-10 sm:w-12 sm:h-12 shrink-0 flex items-center justify-center rounded-xl bg-primary-50 dark:bg-primary-500/10 text-primary-600 dark:text-primary-400">
@@ -325,7 +342,7 @@ export default function SectionFasilitas({ fasilitasList = [] }) {
                 </div>
             </div>
 
-            {/* FACILITY CARDS — responsif ala tabel berita */}
+            {/* FACILITY CARDS */}
             {filteredFasilitas.length > 0 ? (
                 <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
                     {filteredFasilitas.map((item) => (
@@ -366,7 +383,6 @@ export default function SectionFasilitas({ fasilitasList = [] }) {
                                         {item.nama}
                                     </h3>
 
-                                    {/* Deskripsi disembunyikan di mobile, muncul di sm+ */}
                                     <p className="hidden sm:block text-sm leading-relaxed text-slate-500 dark:text-slate-400 line-clamp-2">
                                         {item.deskripsi_singkat || 'Belum ada deskripsi fasilitas.'}
                                     </p>

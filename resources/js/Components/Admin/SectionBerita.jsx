@@ -85,7 +85,6 @@ export default function SectionBerita({ beritas }) {
                     />
                 </div>
                 
-                {/* Tabel dengan padding yang lebih kecil di HP (px-2 py-2) dan normal di Desktop (sm:px-4 sm:py-3) */}
                 <div className="overflow-x-auto">
                     <table className="w-full text-left whitespace-nowrap">
                         <thead className="bg-slate-50 dark:bg-slate-800/50 text-xs sm:text-sm">
@@ -147,7 +146,6 @@ export default function SectionBerita({ beritas }) {
                     </table>
                 </div>
                 
-                {/* Pagination */}
                 <div className="p-3 sm:p-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
                     <span className="text-[10px] sm:text-xs text-slate-500">Menampilkan {paginated.length} dari {filtered.length} data</span>
                     <div className="flex gap-2">
@@ -184,11 +182,25 @@ function BeritaModal({ editing, onClose }) {
 
     const submit = (e) => {
         e.preventDefault();
-        const url = isEdit ? route("admin.berita.update", editing.id) : route("admin.berita.store");
+        const url = isEdit
+            ? route("admin.berita.update", editing.id)
+            : route("admin.berita.store");
+
         post(url, {
             forceFormData: true,
             preserveScroll: true,
-            onSuccess: () => { reset(); onClose(); },
+            // Hapus field gambar dari payload jika tidak ada file baru
+            transform: (formData) => {
+                const { gambar, ...rest } = formData;
+                if (!gambar) {
+                    return rest; // gambar tidak dikirim sama sekali
+                }
+                return formData;
+            },
+            onSuccess: () => {
+                reset();
+                onClose();
+            },
         });
     };
 

@@ -1,5 +1,4 @@
-
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useForm } from '@inertiajs/react';
 import { FloppyDisk, Image, PencilSimple } from '@phosphor-icons/react';
 import Modal from '@/Components/Modal';
@@ -32,10 +31,21 @@ export default function SectionProfil({ profil = {} }) {
             : null
     );
 
+    const previewObjectUrl = useRef(null);
+
     const { data, setData, post, processing, errors } = useForm({
         ...profilData,
         profil_kepala_foto: null,
     });
+
+    // Bersihkan object URL saat unmount
+    useEffect(() => {
+        return () => {
+            if (previewObjectUrl.current) {
+                URL.revokeObjectURL(previewObjectUrl.current);
+            }
+        };
+    }, []);
 
     // Membuka modal edit dan mengisi data terbaru
     const openEditModal = () => {
@@ -57,10 +67,21 @@ export default function SectionProfil({ profil = {} }) {
     const handleFotoChange = (e) => {
         const file = e.target.files[0];
 
-        if (file) {
-            setData('profil_kepala_foto', file);
-            setPreview(URL.createObjectURL(file));
+        if (!file) return;
+
+        // Revoke object URL lama jika ada
+        if (previewObjectUrl.current) {
+            URL.revokeObjectURL(previewObjectUrl.current);
+            previewObjectUrl.current = null;
         }
+
+        const objectUrl = URL.createObjectURL(file);
+        previewObjectUrl.current = objectUrl;
+
+        setData('profil_kepala_foto', file);
+        setPreview(objectUrl);
+
+        e.target.value = '';
     };
 
     // Menyimpan profil
@@ -70,6 +91,16 @@ export default function SectionProfil({ profil = {} }) {
         post(route('admin.profil.update'), {
             forceFormData: true,
             preserveScroll: true,
+            transform: (formData) => {
+                const { profil_kepala_foto, ...rest } = formData;
+
+                // Hanya kirim foto jika ada file baru
+                if (profil_kepala_foto instanceof File) {
+                    return { ...rest, profil_kepala_foto };
+                }
+
+                return rest;
+            },
             onSuccess: () => {
                 setShowEditModal(false);
             },

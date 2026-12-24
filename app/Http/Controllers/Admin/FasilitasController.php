@@ -15,14 +15,13 @@ class FasilitasController extends Controller
     {
         return Inertia::render('Admin/Dashboard', [
             'activeSection' => 'fasilitas',
-            // Load fasilitas beserta gambar-gambar galerinya
             'fasilitasList' => Fasilitas::with('gambars')->latest()->get(),
         ]);
     }
 
     public function store(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'nama' => 'required|string|max:255',
             'deskripsi_singkat' => 'nullable|string',
             'konten' => 'nullable|string',
@@ -31,15 +30,18 @@ class FasilitasController extends Controller
             'gambars.*' => 'image|max:4096',
         ]);
 
-        $data = $request->except(['gambars']);
-        
+        $data = [
+            'nama' => $validated['nama'],
+            'deskripsi_singkat' => $validated['deskripsi_singkat'] ?? null,
+            'konten' => $validated['konten'] ?? null,
+        ];
+
         if ($request->hasFile('thumbnail')) {
             $data['thumbnail'] = $request->file('thumbnail')->store('fasilitas/thumbnails', 'public');
         }
 
         $fasilitas = Fasilitas::create($data);
 
-        // Upload banyak gambar galeri
         if ($request->hasFile('gambars')) {
             foreach ($request->file('gambars') as $file) {
                 $path = $file->store('fasilitas/galleries', 'public');
@@ -52,7 +54,7 @@ class FasilitasController extends Controller
 
     public function update(Request $request, Fasilitas $fasilitas)
     {
-        $request->validate([
+        $validated = $request->validate([
             'nama' => 'required|string|max:255',
             'deskripsi_singkat' => 'nullable|string',
             'konten' => 'nullable|string',
@@ -61,8 +63,14 @@ class FasilitasController extends Controller
             'gambars.*' => 'image|max:4096',
         ]);
 
-        $data = $request->except(['gambars']);
+        // Hanya field teks yang diupdate — JANGAN pakai $request->except()
+        $data = [
+            'nama' => $validated['nama'],
+            'deskripsi_singkat' => $validated['deskripsi_singkat'] ?? null,
+            'konten' => $validated['konten'] ?? null,
+        ];
 
+        // Thumbnail hanya diganti jika ada file baru
         if ($request->hasFile('thumbnail')) {
             if ($fasilitas->thumbnail && Storage::disk('public')->exists($fasilitas->thumbnail)) {
                 Storage::disk('public')->delete($fasilitas->thumbnail);
@@ -72,7 +80,7 @@ class FasilitasController extends Controller
 
         $fasilitas->update($data);
 
-        // Tambah gambar galeri baru (jika ada)
+        // Tambah gambar galeri baru jika ada
         if ($request->hasFile('gambars')) {
             foreach ($request->file('gambars') as $file) {
                 $path = $file->store('fasilitas/galleries', 'public');
@@ -85,29 +93,29 @@ class FasilitasController extends Controller
 
     public function destroy(Fasilitas $fasilitas)
     {
-        // Hapus thumbnail
         if ($fasilitas->thumbnail && Storage::disk('public')->exists($fasilitas->thumbnail)) {
             Storage::disk('public')->delete($fasilitas->thumbnail);
         }
-        
-        // Hapus semua gambar galeri
+
         foreach ($fasilitas->gambars as $gambar) {
             if (Storage::disk('public')->exists($gambar->gambar)) {
                 Storage::disk('public')->delete($gambar->gambar);
             }
         }
 
-        $fasilitas->delete(); // Cascade akan menghapus record di tabel fasilitas_gambars
+        $fasilitas->delete();
+
         return back()->with('success', 'Fasilitas berhasil dihapus.');
     }
 
-    // Fungsi khusus untuk menghapus 1 gambar galeri dari dalam form edit
     public function destroyGambar(FasilitasGambar $gambar)
     {
         if (Storage::disk('public')->exists($gambar->gambar)) {
             Storage::disk('public')->delete($gambar->gambar);
         }
+
         $gambar->delete();
+
         return back()->with('success', 'Foto galeri dihapus.');
     }
 }
