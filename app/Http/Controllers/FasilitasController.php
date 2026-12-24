@@ -10,7 +10,9 @@ class FasilitasController extends Controller
     public function index()
     {
         return Inertia::render('Fasilitas/Index', [
-            'fasilitasList' => Fasilitas::latest()->get()
+            'fasilitasList' => Fasilitas::withCount('gambars')
+                ->latest()
+                ->get()
         ]);
     }
 
@@ -21,7 +23,10 @@ class FasilitasController extends Controller
         
         return Inertia::render('Fasilitas/Show', [
             'fasilitas' => $fasilitas,
-            'lainnya' => Fasilitas::where('id', '!=', $fasilitas->id)->take(3)->get()
+            'lainnya' => Fasilitas::withCount('gambars')
+                ->where('id', '!=', $fasilitas->id)
+                ->take(3)
+                ->get()
         ]);
     }
 }

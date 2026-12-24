@@ -7,7 +7,6 @@ import {
     ArrowRight,
     Buildings,
     X,
-    Image as ImageIcon,
 } from "@phosphor-icons/react";
 
 export default function FasilitasShow({ fasilitas, lainnya = [] }) {
